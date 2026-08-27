@@ -5,9 +5,8 @@ import { ShieldCheck, FileCheck, Landmark, ExternalLink } from "lucide-react";
 /**
  * Government licence details, taken from the certificate in /public/licence.jpg.
  *
- * Deliberately omits any validity/expiry date: the renewal table on the
- * certificate is handwritten and should not be transcribed into a public claim.
- * Add `validUntil` here only once the current renewal date is confirmed.
+ * No validity or expiry date is shown: there is no renewal date to publish.
+ * Do not infer one from the handwritten renewal table on the certificate.
  */
 export const LICENCE = {
   number: "424/060/061",

@@ -228,7 +228,7 @@ const ContactPage = () => {
                         question:
                           "What makes IPS Manpower different from other agencies?",
                         answer:
-                          "Our unique formation through the merger of 5 leading agencies gives us unparalleled combined experience and expertise. We also maintain the highest ethical standards and provide comprehensive support throughout the entire process.",
+                          "Our unique formation through the merger of 6 leading agencies gives us unparalleled combined experience and expertise. We also maintain the highest ethical standards and provide comprehensive support throughout the entire process.",
                       },
                     ].map((faq, index) => (
                       <div

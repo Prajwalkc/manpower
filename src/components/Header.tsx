@@ -215,7 +215,7 @@ const Header = () => {
           </NavigationMenu>
 
           <a
-            href="tel:+977981885955"
+            href="tel:+9779849300184"
             className="btn-primary animate-fade-in text-sm px-5 py-2 flex items-center"
           >
             Call Now
@@ -294,7 +294,7 @@ const Header = () => {
 
               <DropdownMenuItem asChild>
                 <a
-                  href="tel:+977981885955"
+                  href="tel:+9779849300184"
                   className="btn-primary w-full text-center my-3 py-3"
                 >
                   Call Now

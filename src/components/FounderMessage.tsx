@@ -5,16 +5,15 @@ import { Quote } from "lucide-react";
 import Link from "next/link";
 
 /**
- * Founder details — REPLACE BEFORE PUBLISHING.
+ * Founder details.
  *
- * The message below is draft copy assembled from facts already published
- * elsewhere on this site (20+ years, the merger of 5 agencies, ethical
- * recruitment, 25 countries). It is attributed to a real person, so it should
- * be reviewed and reworded by the founder before it goes live.
+ * The message was drafted from facts published elsewhere on this site (20+
+ * years, the merger of 6 agencies, ethical recruitment, 25 countries) and has
+ * been approved by Rajan KC for publication. Any future edit to these words is
+ * his call, not an editorial one.
  *
- * `photo` should be a portrait placed in /public — e.g. /founder.jpg. Until
- * that file exists the component falls back to a monogram, so nothing appears
- * broken on the page.
+ * `photo` is a portrait in /public. If the file is ever missing the component
+ * falls back to a monogram, so the page never shows a broken image.
  */
 const FOUNDER = {
   name: "Rajan KC",
@@ -25,7 +24,7 @@ const FOUNDER = {
     "Every placement we make is someone's livelihood, and someone's family back home. That is the responsibility we carry.",
   // Shown in the full (about page) variant.
   message: [
-    "When we brought five established agencies together to form IPS Manpower, we were not simply combining businesses. We were pooling more than two decades of hard-won experience with a single conviction: that Nepali workers deserve to be represented honestly, and that employers deserve people who are genuinely prepared for the work ahead.",
+    "When we brought six established agencies together to form IPS Manpower, we were not simply combining businesses. We were pooling more than two decades of hard-won experience with a single conviction: that Nepali workers deserve to be represented honestly, and that employers deserve people who are genuinely prepared for the work ahead.",
     "That conviction still guides every decision we make. We screen carefully, we train thoroughly, and we are transparent with candidates about what awaits them abroad. Where shortcuts exist in this industry, we have chosen not to take them.",
     "Today our people work in more than 25 countries. Behind each of those placements is a family in Nepal whose future changed. That is not a statistic we take lightly, and it is the reason we hold ourselves to the standards we do.",
     "To every candidate who trusts us with their ambitions, and every employer who trusts us with their workforce: thank you. We do not take that trust for granted.",

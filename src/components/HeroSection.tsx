@@ -18,7 +18,7 @@ const HeroSection = () => {
               Connecting <span className="text-ips-blue">Talent</span> with <span className="text-ips-blue">Opportunity</span>
             </h1>
             <p className="text-lg md:text-xl text-ips-neutral-800/80 mb-8 max-w-2xl">
-              IPS Manpower is one of Nepal's premier manpower agencies, formed through the merger of 5 leading agencies to provide unparalleled recruitment services worldwide.
+              IPS Manpower is one of Nepal's premier manpower agencies, formed through the merger of 6 leading agencies to provide unparalleled recruitment services worldwide.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/contact" className="btn-primary flex items-center justify-center">

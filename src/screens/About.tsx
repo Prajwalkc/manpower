@@ -77,7 +77,7 @@ const AboutPage = () => {
               
               <div className="order-1 lg:order-2 lg:col-span-3 space-y-6">
                 <p className="text-ips-neutral-800/80">
-                  IPS Manpower was formed through the strategic merger of 5 leading manpower agencies in Nepal, bringing together decades of combined experience and expertise in the recruitment industry.
+                  IPS Manpower was formed through the strategic merger of 6 leading manpower agencies in Nepal, bringing together decades of combined experience and expertise in the recruitment industry.
                 </p>
                 <p className="text-ips-neutral-800/80">
                   This unique collaboration has allowed us to pool our resources, networks, and knowledge to create a powerhouse in the manpower sector, capable of providing unparalleled services to both job seekers and employers.
@@ -190,7 +190,7 @@ const AboutPage = () => {
                   <div>
                     <h3 className="text-lg font-medium text-ips-neutral-900 mb-2">Combined Experience</h3>
                     <p className="text-ips-neutral-800/80">
-                      Our unique formation through the merger of 5 leading agencies gives us unparalleled combined experience and expertise.
+                      Our unique formation through the merger of 6 leading agencies gives us unparalleled combined experience and expertise.
                     </p>
                   </div>
                 </div>

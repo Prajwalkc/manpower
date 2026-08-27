@@ -144,13 +144,6 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
         </div>
       </div>
 
-      {isSample && (
-        <p className="px-5 md:px-6 pt-4 text-sm text-amber-900 bg-amber-50/60">
-          This is an example of how a vacancy is listed — not an active demand.
-          Contact us to register your interest for upcoming openings.
-        </p>
-      )}
-
       {/* Positions */}
       <div className="p-5 md:p-6 pb-2">
         <h4 className="font-medium text-ips-neutral-900 mb-4">
