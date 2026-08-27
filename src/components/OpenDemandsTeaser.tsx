@@ -88,7 +88,9 @@ const OpenDemandsTeaser = () => {
     );
   }
 
-  const totalRoles = open.reduce((sum, d) => sum + totalVacancies(d), 0);
+  // Only genuine vacancies may be counted as open positions.
+  const real = open.filter((d) => !d.isSample);
+  const totalRoles = real.reduce((sum, d) => sum + totalVacancies(d), 0);
 
   return (
     <section
@@ -98,19 +100,24 @@ const OpenDemandsTeaser = () => {
       <div className="section-container">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-medium mb-3">
+            <span className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium mb-3 ${
+              totalRoles > 0
+                ? "bg-green-100 text-green-800"
+                : "bg-ips-blue-light text-ips-blue-dark"
+            }`}>
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-600"></span>
               </span>
-              Now hiring
+              {totalRoles > 0 ? "Now hiring" : "Recruiting"}
             </span>
             <h2
               id="open-demands-heading"
               className="text-3xl md:text-4xl font-display font-semibold text-ips-neutral-900"
             >
-              {totalRoles} {totalRoles === 1 ? "position" : "positions"} open
-              right now
+              {totalRoles > 0
+                ? `${totalRoles} ${totalRoles === 1 ? "position" : "positions"} open right now`
+                : "Openings we are recruiting for"}
             </h2>
           </div>
 
@@ -130,9 +137,14 @@ const OpenDemandsTeaser = () => {
               href="/demand"
               className="group block p-6 rounded-xl bg-ips-neutral border border-ips-neutral-200 transition-all hover:shadow-elegant hover:border-ips-blue/30"
             >
-              <h3 className="font-display text-xl font-medium text-ips-neutral-900 mb-3 group-hover:text-ips-blue transition-colors">
+              <h3 className="font-display text-xl font-medium text-ips-neutral-900 mb-1 group-hover:text-ips-blue transition-colors">
                 {demand.employer}
               </h3>
+              {demand.isSample && (
+                <p className="text-xs font-medium text-amber-800 mb-2">
+                  Sample listing — not an active vacancy
+                </p>
+              )}
 
               <div className="space-y-2 text-sm text-ips-neutral-800/80">
                 <p className="inline-flex items-center gap-2">

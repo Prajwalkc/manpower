@@ -45,6 +45,12 @@ export interface Demand {
   annualLeave: string;
   food: boolean;
   accommodation: boolean;
+  /**
+   * Illustrative listing rather than a real vacancy. Renders normally but
+   * carries a visible "Sample" label and cannot be applied to, so nobody acts
+   * on a job that does not exist. Remove the flag once the demand is real.
+   */
+  isSample?: boolean;
   /** Interview window, inclusive. */
   interviewFrom: string;
   interviewTo: string;
@@ -105,25 +111,24 @@ const liveDemands: Demand[] = [
 ];
 
 /**
- * PREVIEW ONLY — not real vacancies.
+ * Sample listings — illustrative, not real vacancies.
  *
- * These exist so the "open demand" states (homepage teaser, green status badge,
- * live Apply button) can be seen before a real open demand exists. They are NOT
- * real jobs: the employer, salaries, vacancy counts and LT number are invented.
+ * These publish alongside real demands so the page is not empty, but each is
+ * flagged `isSample` and renders with a visible "Sample" label and no apply
+ * button. That keeps the layout populated without advertising a job that does
+ * not exist: a real advertisement sends people to Kathmandu and through a paid
+ * medical, and an unapproved posting is a licensing risk for a DoFE-licensed
+ * agency.
  *
- * Never let these reach the public site. A fabricated vacancy can send someone
- * to Kathmandu and through a paid medical for a job that does not exist, and an
- * unapproved posting is a licensing risk for a DoFE-licensed agency.
+ * They carry no `ltNumber` — that is a real per-demand government approval, and
+ * inventing one would make a sample look officially sanctioned.
  *
- * They deliberately carry no `ltNumber`: an LT number is a real government
- * approval issued per demand, so inventing a plausible one would make a fake
- * vacancy look officially sanctioned. The card simply omits the line.
- *
- * Delete this array once a real open demand exists.
+ * Delete this array once real open demands exist.
  */
-const previewDemands: Demand[] = [
+const sampleDemands: Demand[] = [
   {
     id: "PREVIEW-MOCK-MALAYSIA",
+    isSample: true,
     employer: "Seri Pacific Manufacturing Sdn Bhd",
     country: "Malaysia",
     city: "Kuala Lumpur",
@@ -151,6 +156,7 @@ const previewDemands: Demand[] = [
   },
   {
     id: "PREVIEW-MOCK-DUBAI",
+    isSample: true,
     employer: "Grand Horizon Hospitality LLC",
     country: "UAE",
     city: "Dubai",
@@ -182,6 +188,7 @@ const previewDemands: Demand[] = [
   },
   {
     id: "PREVIEW-MOCK-ROMANIA",
+    isSample: true,
     employer: "Carpathia Construct SRL",
     country: "Romania",
     city: "Bucharest",
@@ -213,6 +220,7 @@ const previewDemands: Demand[] = [
   },
   {
     id: "PREVIEW-MOCK-DO-NOT-PUBLISH",
+    isSample: true,
     employer: "Al Nakheel Contracting LLC",
     country: "Qatar",
     city: "Doha",
@@ -240,22 +248,8 @@ const previewDemands: Demand[] = [
   },
 ];
 
-/**
- * Preview demands appear in `next dev`, and in a production build only when
- * NEXT_PUBLIC_SHOW_PREVIEW_DEMANDS=1 is set explicitly:
- *
- *   NEXT_PUBLIC_SHOW_PREVIEW_DEMANDS=1 npm run build && npx serve out
- *
- * That renders exactly what production renders, locally. The deploy workflow
- * never sets the variable, so the site GitHub Pages serves stays free of them.
- */
-const showPreviewDemands =
-  process.env.NODE_ENV === "development" ||
-  process.env.NEXT_PUBLIC_SHOW_PREVIEW_DEMANDS === "1";
-
-export const demands: Demand[] = showPreviewDemands
-  ? [...previewDemands, ...liveDemands]
-  : liveDemands;
+/** Everything publishes; samples are labelled rather than hidden. */
+export const demands: Demand[] = [...sampleDemands, ...liveDemands];
 
 /** Total vacancies across every position in a demand. */
 export const totalVacancies = (demand: Demand) =>
@@ -275,3 +269,6 @@ export const demandStatus = (demand: Demand, now: Date): DemandStatus => {
   const daysLeft = (end.getTime() - now.getTime()) / 86_400_000;
   return daysLeft <= 7 ? "closing" : "open";
 };
+
+/** Real, applicable vacancies — excludes illustrative samples. */
+export const realDemands = (list: Demand[]) => list.filter((d) => !d.isSample);

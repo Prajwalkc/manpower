@@ -91,6 +91,7 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
   const vacancies = totalVacancies(demand);
   const status = useDemandStatus(demand);
   const isClosed = status === "closed";
+  const isSample = Boolean(demand.isSample);
 
   return (
     <article
@@ -133,9 +134,22 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
               )}
             </div>
           </div>
-          <StatusBadge status={status} />
+          {isSample ? (
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-amber-100 text-amber-900">
+              Sample listing
+            </span>
+          ) : (
+            <StatusBadge status={status} />
+          )}
         </div>
       </div>
+
+      {isSample && (
+        <p className="px-5 md:px-6 pt-4 text-sm text-amber-900 bg-amber-50/60">
+          This is an example of how a vacancy is listed — not an active demand.
+          Contact us to register your interest for upcoming openings.
+        </p>
+      )}
 
       {/* Positions */}
       <div className="p-5 md:p-6 pb-2">
@@ -299,7 +313,9 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
       {/* Interview + CTA */}
       <div className="px-5 md:px-6 py-4 bg-ips-neutral border-t border-ips-neutral-200 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-ips-neutral-800/70">Interview</p>
+          <p className="text-sm text-ips-neutral-800/70">
+            {isSample ? "Example interview window" : "Interview"}
+          </p>
           <p className="text-ips-neutral-900 font-medium">
             {formatDate(demand.interviewFrom)} – {formatDate(demand.interviewTo)}
             {demand.interviewBs && (
@@ -313,7 +329,12 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
             {demand.interviewLocation}
           </p>
         </div>
-        {isClosed ? (
+        {isSample ? (
+          <Link href="/contact" className="btn-secondary inline-flex items-center gap-2">
+            Register your interest
+            <ArrowRight size={18} />
+          </Link>
+        ) : isClosed ? (
           <span
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium bg-ips-neutral-200 text-ips-neutral-500 cursor-not-allowed"
             aria-disabled="true"

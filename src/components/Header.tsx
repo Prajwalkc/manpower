@@ -66,23 +66,19 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu when changing routes
+  // Close the mobile menu on route change. Must NOT depend on mobileMenuOpen —
+  // doing so closed the menu on the same tap that opened it.
   useEffect(() => {
     setMobileMenuOpen(false);
-    // Prevent body scroll when mobile menu is open
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-  }, [pathname, mobileMenuOpen]);
+  }, [pathname]);
 
-  // Cleanup body scroll on unmount
+  // Lock body scroll while the mobile menu is open.
   useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "unset";
     return () => {
       document.body.style.overflow = "unset";
     };
-  }, []);
+  }, [mobileMenuOpen]);
 
   return (
     <header
@@ -201,55 +197,7 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="bg-transparent hover:bg-ips-neutral-100">
-                  <span className="text-ips-neutral-800 hover:text-ips-blue">
-                    Demand
-                  </span>
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <div className="w-[400px] p-4 md:grid gap-3 grid-cols-2">
-                    <Link href="/demand" className="nav-menu-item group">
-                      <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
-                        <h4 className="font-medium text-ips-neutral-900 mb-1">
-                          Construction
-                        </h4>
-                        <p className="text-sm text-ips-neutral-600">
-                          Construction and labor workers
-                        </p>
-                      </div>
-                    </Link>
-                    <Link href="/demand" className="nav-menu-item group">
-                      <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
-                        <h4 className="font-medium text-ips-neutral-900 mb-1">
-                          Hospitality
-                        </h4>
-                        <p className="text-sm text-ips-neutral-600">
-                          Hotel and restaurant staff
-                        </p>
-                      </div>
-                    </Link>
-                    <Link href="/demand" className="nav-menu-item group">
-                      <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
-                        <h4 className="font-medium text-ips-neutral-900 mb-1">
-                          Healthcare
-                        </h4>
-                        <p className="text-sm text-ips-neutral-600">
-                          Medical and care professionals
-                        </p>
-                      </div>
-                    </Link>
-                    <Link href="/demand" className="nav-menu-item group">
-                      <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
-                        <h4 className="font-medium text-ips-neutral-900 mb-1">
-                          Domestic
-                        </h4>
-                        <p className="text-sm text-ips-neutral-600">
-                          Household and cleaning staff
-                        </p>
-                      </div>
-                    </Link>
-                  </div>
-                </NavigationMenuContent>
+                <NavItem href="/demand" pathname={pathname}>Demand</NavItem>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
@@ -322,8 +270,7 @@ const Header = () => {
                   href="/demand"
                   className="flex items-center space-x-2 text-lg font-medium py-3 px-4 rounded-md hover:bg-ips-neutral-100"
                 >
-                  <span>Demand</span>
-                  <ChevronDown size={16} className="ml-1" />
+                  Demand
                 </Link>
               </DropdownMenuItem>
 
