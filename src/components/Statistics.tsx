@@ -1,3 +1,4 @@
+"use client";
 
 import { useRef, useState, useEffect } from 'react';
 import { Users, Globe, Building, Award } from 'lucide-react';
@@ -79,7 +80,6 @@ const StatCard: React.FC<StatCardProps> = ({ icon, value, suffix = "", label, de
       const increment = value / steps;
       
       let currentValue = 0;
-      let timer: NodeJS.Timeout;
       
       const updateValue = () => {
         currentValue += increment;
@@ -90,7 +90,7 @@ const StatCard: React.FC<StatCardProps> = ({ icon, value, suffix = "", label, de
         setDisplayValue(Math.floor(currentValue));
       };
       
-      timer = setInterval(updateValue, interval);
+      const timer = setInterval(updateValue, interval);
       
       return () => clearInterval(timer);
     }

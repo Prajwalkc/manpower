@@ -1,6 +1,7 @@
+"use client";
 
 import { Check } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from "next/link";
 
 const AboutSection = () => {
   return (
@@ -65,7 +66,7 @@ const AboutSection = () => {
             </div>
             
             <div className="pt-4">
-              <Link to="/about" className="btn-primary inline-block">
+              <Link href="/about" className="btn-primary inline-block">
                 Learn More About Us
               </Link>
             </div>

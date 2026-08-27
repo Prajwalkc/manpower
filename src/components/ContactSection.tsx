@@ -1,5 +1,7 @@
+"use client";
+
 import { Phone, Mail, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import ContactForm from "./ContactForm";
 
 const ContactSection = () => {
@@ -101,7 +103,7 @@ const ContactSection = () => {
           <p className="text-ips-neutral-800 mb-4">
             Looking for comprehensive details about our services?
           </p>
-          <Link to="/contact" className="btn-primary">
+          <Link href="/contact" className="btn-primary">
             Visit Our Contact Page
           </Link>
         </div>

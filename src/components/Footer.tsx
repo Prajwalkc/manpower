@@ -1,5 +1,7 @@
+"use client";
+
 import { Phone, Mail, MapPin } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -25,52 +27,52 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-3">
               <li>
-                <NavLink
-                  to="/"
+                <Link
+                  href="/"
                   className="text-ips-neutral-200 hover:text-ips-blue transition-colors duration-300"
                 >
                   Home
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink
-                  to="/about"
+                <Link
+                  href="/about"
                   className="text-ips-neutral-200 hover:text-ips-blue transition-colors duration-300"
                 >
                   About Us
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink
-                  to="/services"
+                <Link
+                  href="/services"
                   className="text-ips-neutral-200 hover:text-ips-blue transition-colors duration-300"
                 >
                   Our Services
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink
-                  to="/candidates"
+                <Link
+                  href="/candidates"
                   className="text-ips-neutral-200 hover:text-ips-blue transition-colors duration-300"
                 >
                   Candidates
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink
-                  to="/demand"
+                <Link
+                  href="/demand"
                   className="text-ips-neutral-200 hover:text-ips-blue transition-colors duration-300"
                 >
                   Demand
-                </NavLink>
+                </Link>
               </li>
               <li>
-                <NavLink
-                  to="/contact"
+                <Link
+                  href="/contact"
                   className="text-ips-neutral-200 hover:text-ips-blue transition-colors duration-300"
                 >
                   Contact Us
-                </NavLink>
+                </Link>
               </li>
             </ul>
           </div>

@@ -1,6 +1,7 @@
+"use client";
 
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from "next/link";
 
 const HeroSection = () => {
   return (
@@ -20,11 +21,11 @@ const HeroSection = () => {
               IPS Manpower is one of Nepal's premier manpower agencies, formed through the merger of 5 leading agencies to provide unparalleled recruitment services worldwide.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/contact" className="btn-primary flex items-center justify-center">
+              <Link href="/contact" className="btn-primary flex items-center justify-center">
                 Get in Touch
                 <ArrowRight size={16} className="ml-2" />
               </Link>
-              <Link to="/services" className="btn-secondary flex items-center justify-center">
+              <Link href="/services" className="btn-secondary flex items-center justify-center">
                 Our Services
               </Link>
             </div>

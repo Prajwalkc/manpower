@@ -1,5 +1,8 @@
+"use client";
+
 import { useState, useEffect, useRef } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
 import {
@@ -18,10 +21,34 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
+// Custom styling for navigation links
+const NavItem = ({
+  href,
+  pathname,
+  children,
+}: {
+  href: string;
+  pathname: string;
+  children: React.ReactNode;
+}) => {
+  const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  return (
+    <Link
+      href={href}
+      className={`nav-link transition-all duration-300 py-2 px-3 rounded-md hover:bg-ips-neutral-100 ${
+        isActive ? "text-ips-blue font-semibold" : "text-ips-neutral-800"
+      }`}
+    >
+      {children}
+    </Link>
+  );
+};
+
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const isHeaderInView = useInView(headerRef, { threshold: 0.1 });
 
@@ -48,7 +75,7 @@ const Header = () => {
     } else {
       document.body.style.overflow = "unset";
     }
-  }, [location.pathname, mobileMenuOpen]);
+  }, [pathname, mobileMenuOpen]);
 
   // Cleanup body scroll on unmount
   useEffect(() => {
@@ -56,26 +83,6 @@ const Header = () => {
       document.body.style.overflow = "unset";
     };
   }, []);
-
-  // Custom styling for navigation links
-  const NavItem = ({
-    to,
-    children,
-  }: {
-    to: string;
-    children: React.ReactNode;
-  }) => (
-    <NavLink
-      to={to}
-      className={({ isActive }) =>
-        `nav-link transition-all duration-300 py-2 px-3 rounded-md hover:bg-ips-neutral-100 ${
-          isActive ? "text-ips-blue font-semibold" : "text-ips-neutral-800"
-        }`
-      }
-    >
-      {children}
-    </NavLink>
-  );
 
   return (
     <header
@@ -89,18 +96,18 @@ const Header = () => {
       )}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
-        <NavLink to="/" className="flex items-center">
+        <Link href="/" className="flex items-center">
           <h1 className="text-xl md:text-2xl font-bold text-ips-neutral-900 transition-all">
             IPS <span className="text-ips-blue">Manpower</span>
           </h1>
-        </NavLink>
+        </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-6">
           <NavigationMenu>
             <NavigationMenuList className="flex gap-1">
               <NavigationMenuItem>
-                <NavItem to="/">Home</NavItem>
+                <NavItem href="/" pathname={pathname}>Home</NavItem>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
@@ -111,8 +118,8 @@ const Header = () => {
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="w-[400px] p-4 md:grid gap-3 grid-cols-2">
-                    <NavLink
-                      to="/services/recruitment"
+                    <Link
+                      href="/services/recruitment"
                       className="nav-menu-item group"
                     >
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
@@ -123,9 +130,9 @@ const Header = () => {
                           Talent acquisition and placement
                         </p>
                       </div>
-                    </NavLink>
-                    <NavLink
-                      to="/services/international"
+                    </Link>
+                    <Link
+                      href="/services/international"
                       className="nav-menu-item group"
                     >
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
@@ -136,9 +143,9 @@ const Header = () => {
                           Global job opportunities
                         </p>
                       </div>
-                    </NavLink>
-                    <NavLink
-                      to="/services/documentation"
+                    </Link>
+                    <Link
+                      href="/services/documentation"
                       className="nav-menu-item group"
                     >
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
@@ -149,9 +156,9 @@ const Header = () => {
                           Visa, permits, and paperwork
                         </p>
                       </div>
-                    </NavLink>
-                    <NavLink
-                      to="/services/corporate"
+                    </Link>
+                    <Link
+                      href="/services/corporate"
                       className="nav-menu-item group"
                     >
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
@@ -162,9 +169,9 @@ const Header = () => {
                           Business workforce solutions
                         </p>
                       </div>
-                    </NavLink>
-                    <NavLink
-                      to="/services/training"
+                    </Link>
+                    <Link
+                      href="/services/training"
                       className="nav-menu-item group"
                     >
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
@@ -175,9 +182,9 @@ const Header = () => {
                           Professional development
                         </p>
                       </div>
-                    </NavLink>
-                    <NavLink
-                      to="/services/ethical"
+                    </Link>
+                    <Link
+                      href="/services/ethical"
                       className="nav-menu-item group"
                     >
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
@@ -188,7 +195,7 @@ const Header = () => {
                           Fair and transparent hiring
                         </p>
                       </div>
-                    </NavLink>
+                    </Link>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -201,7 +208,7 @@ const Header = () => {
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="w-[400px] p-4 md:grid gap-3 grid-cols-2">
-                    <NavLink to="/demand" className="nav-menu-item group">
+                    <Link href="/demand" className="nav-menu-item group">
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
                         <h4 className="font-medium text-ips-neutral-900 mb-1">
                           Construction
@@ -210,8 +217,8 @@ const Header = () => {
                           Construction and labor workers
                         </p>
                       </div>
-                    </NavLink>
-                    <NavLink to="/demand" className="nav-menu-item group">
+                    </Link>
+                    <Link href="/demand" className="nav-menu-item group">
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
                         <h4 className="font-medium text-ips-neutral-900 mb-1">
                           Hospitality
@@ -220,8 +227,8 @@ const Header = () => {
                           Hotel and restaurant staff
                         </p>
                       </div>
-                    </NavLink>
-                    <NavLink to="/demand" className="nav-menu-item group">
+                    </Link>
+                    <Link href="/demand" className="nav-menu-item group">
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
                         <h4 className="font-medium text-ips-neutral-900 mb-1">
                           Healthcare
@@ -230,8 +237,8 @@ const Header = () => {
                           Medical and care professionals
                         </p>
                       </div>
-                    </NavLink>
-                    <NavLink to="/demand" className="nav-menu-item group">
+                    </Link>
+                    <Link href="/demand" className="nav-menu-item group">
                       <div className="p-2 rounded-md group-hover:bg-ips-blue/10 transition-colors">
                         <h4 className="font-medium text-ips-neutral-900 mb-1">
                           Domestic
@@ -240,21 +247,21 @@ const Header = () => {
                           Household and cleaning staff
                         </p>
                       </div>
-                    </NavLink>
+                    </Link>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavItem to="/candidates">Candidates</NavItem>
+                <NavItem href="/candidates" pathname={pathname}>Candidates</NavItem>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavItem to="/about">About</NavItem>
+                <NavItem href="/about" pathname={pathname}>About</NavItem>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavItem to="/contact">Contact</NavItem>
+                <NavItem href="/contact" pathname={pathname}>Contact</NavItem>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
@@ -283,59 +290,59 @@ const Header = () => {
           >
             <div className="flex flex-col space-y-1 px-1">
               <DropdownMenuItem asChild>
-                <NavLink
-                  to="/"
+                <Link
+                  href="/"
                   className="flex items-center space-x-2 text-lg font-medium py-3 px-4 rounded-md hover:bg-ips-neutral-100"
                 >
                   Home
-                </NavLink>
+                </Link>
               </DropdownMenuItem>
 
               <DropdownMenuItem asChild>
-                <NavLink
-                  to="/about"
+                <Link
+                  href="/about"
                   className="flex items-center space-x-2 text-lg font-medium py-3 px-4 rounded-md hover:bg-ips-neutral-100"
                 >
                   About
-                </NavLink>
+                </Link>
               </DropdownMenuItem>
 
               <DropdownMenuItem asChild>
-                <NavLink
-                  to="/services"
+                <Link
+                  href="/services"
                   className="flex items-center space-x-2 text-lg font-medium py-3 px-4 rounded-md hover:bg-ips-neutral-100"
                 >
                   <span>Services</span>
                   <ChevronDown size={16} className="ml-1" />
-                </NavLink>
+                </Link>
               </DropdownMenuItem>
 
               <DropdownMenuItem asChild>
-                <NavLink
-                  to="/demand"
+                <Link
+                  href="/demand"
                   className="flex items-center space-x-2 text-lg font-medium py-3 px-4 rounded-md hover:bg-ips-neutral-100"
                 >
                   <span>Demand</span>
                   <ChevronDown size={16} className="ml-1" />
-                </NavLink>
+                </Link>
               </DropdownMenuItem>
 
               <DropdownMenuItem asChild>
-                <NavLink
-                  to="/candidates"
+                <Link
+                  href="/candidates"
                   className="flex items-center space-x-2 text-lg font-medium py-3 px-4 rounded-md hover:bg-ips-neutral-100"
                 >
                   Candidates
-                </NavLink>
+                </Link>
               </DropdownMenuItem>
 
               <DropdownMenuItem asChild>
-                <NavLink
-                  to="/contact"
+                <Link
+                  href="/contact"
                   className="flex items-center space-x-2 text-lg font-medium py-3 px-4 rounded-md hover:bg-ips-neutral-100"
                 >
                   Contact
-                </NavLink>
+                </Link>
               </DropdownMenuItem>
 
               <DropdownMenuItem asChild>

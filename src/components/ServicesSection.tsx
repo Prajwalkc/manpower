@@ -1,6 +1,7 @@
+"use client";
 
 import { UserCheck, Globe, FileText, Building, Briefcase, Shield } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from "next/link";
 
 const ServicesSection = () => {
   const services = [
@@ -68,7 +69,7 @@ const ServicesSection = () => {
         </div>
         
         <div className="text-center mt-16">
-          <Link to="/services" className="btn-primary inline-flex items-center gap-2 text-base px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition-all">
+          <Link href="/services" className="btn-primary inline-flex items-center gap-2 text-base px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition-all">
             View All Services
           </Link>
         </div>
