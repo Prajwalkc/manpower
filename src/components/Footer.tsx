@@ -1,6 +1,7 @@
 "use client";
 
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { LICENCE } from "@/components/LicenceSection";
 import Link from "next/link";
 
 const Footer = () => {
@@ -117,6 +118,18 @@ const Footer = () => {
                   </address>
                 </div>
               </li>
+              <li className="flex items-start space-x-3">
+                <ShieldCheck
+                  size={20}
+                  className="text-ips-blue flex-shrink-0 mt-1"
+                />
+                <div>
+                  <p className="text-ips-neutral-200 text-sm">
+                    Govt. Licence No.
+                  </p>
+                  <p className="text-white">{LICENCE.number}</p>
+                </div>
+              </li>
             </ul>
           </div>
 
@@ -144,6 +157,11 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-ips-neutral-200 text-sm mb-4 md:mb-0">
               © {currentYear} IPS Manpower. All rights reserved.
+            </p>
+            <p className="text-ips-neutral-200/80 text-sm text-center md:text-right">
+              Licensed by the {LICENCE.authority}, Government of Nepal
+              <span className="hidden md:inline"> · </span>
+              <span className="block md:inline">No. {LICENCE.number}</span>
             </p>
           </div>
         </div>

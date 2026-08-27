@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowRight, Users, Award, Building, UserCheck, Globe, Medal } from 'lucide-react';
+import { ArrowRight, Users, Award, Building, UserCheck, Globe, Medal, MapPin } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import FounderMessage from '@/components/FounderMessage';
+import LicenceSection from '@/components/LicenceSection';
 
 const AboutPage = () => {
   return (
@@ -44,16 +46,36 @@ const AboutPage = () => {
               </p>
             </div>
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="order-2 lg:order-1">
-                <img 
-                  src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
-                  alt="Office building" 
-                  className="rounded-lg shadow-elegant h-auto"
-                />
+            {/* 2/5 + 3/5 split: the office photo is a tall portrait, so a narrower
+                column and a square crop keep it level with the copy beside it. */}
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+              <div className="order-2 lg:order-1 lg:col-span-2">
+                <div className="relative max-w-md mx-auto lg:max-w-none">
+                  <img
+                    src="/office.jpg"
+                    alt="The IPS Manpower office on Kalanki 13, Kathmandu"
+                    className="relative z-10 rounded-lg shadow-elegant w-full aspect-square object-cover object-center"
+                  />
+
+                  {/* Soft block behind the photo for depth. */}
+                  <div className="hidden lg:block absolute -bottom-5 -right-5 w-2/3 h-2/3 bg-ips-blue/5 rounded-lg"></div>
+
+                  {/* Location card, matching the floating cards on the homepage hero. */}
+                  <div className="absolute -bottom-6 left-6 z-20 bg-white py-3 px-4 rounded-lg shadow-elegant">
+                    <div className="flex items-start space-x-3">
+                      <MapPin size={20} className="text-ips-blue flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-sm text-ips-neutral-800/70">Our Office</p>
+                        <p className="text-ips-neutral-900 font-medium whitespace-nowrap">
+                          Kalanki 13, Kathmandu
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
               
-              <div className="order-1 lg:order-2 space-y-6">
+              <div className="order-1 lg:order-2 lg:col-span-3 space-y-6">
                 <p className="text-ips-neutral-800/80">
                   IPS Manpower was formed through the strategic merger of 5 leading manpower agencies in Nepal, bringing together decades of combined experience and expertise in the recruitment industry.
                 </p>
@@ -70,6 +92,10 @@ const AboutPage = () => {
             </div>
           </div>
         </section>
+        
+        <LicenceSection />
+        
+        <FounderMessage />
         
         {/* Our Values Section */}
         <section className="py-20 bg-ips-neutral">

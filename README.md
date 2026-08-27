@@ -1,69 +1,56 @@
-# Welcome to your Lovable project
+# IPS Manpower
 
-## Project info
+Marketing site for IPS Manpower, built with Next.js and deployed as a static site
+to GitHub Pages at [www.ipsmanpower.com](https://www.ipsmanpower.com).
 
-**URL**: https://lovable.dev/projects/8c90108e-8239-413a-97c8-c3407d9437c8
+## Tech stack
 
-## How can I edit this code?
+- **Next.js 16** (App Router, static export)
+- **React 19** + **TypeScript**
+- **Tailwind CSS** + **shadcn/ui** (Radix primitives)
+- **framer-motion** for animation
 
-There are several ways of editing your application.
+## Getting started
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/8c90108e-8239-413a-97c8-c3407d9437c8) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requires Node.js 20.9+ (CI builds on Node 22).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
 ```
 
-**Edit a file directly in GitHub**
+## Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server on port 8080 |
+| `npm run build` | Produce the static site in `out/` |
+| `npm start` | Serve a production build (not used for deployment) |
+| `npm run lint` | Run ESLint |
 
-**Use GitHub Codespaces**
+## Project structure
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+src/
+  app/         Next.js App Router — one folder per route, each page.tsx
+               sets its own metadata and renders a screen component
+  screens/     Page-level components (the body of each route)
+  components/  Shared components; components/ui is shadcn/ui
+  hooks/       Shared hooks
+  lib/         Utilities
+public/        Static assets, plus CNAME and .nojekyll for GitHub Pages
+```
 
-## What technologies are used for this project?
+Routes live in `src/app`. Because the site is statically exported, every route is
+prerendered to HTML at build time; `src/app/not-found.tsx` becomes `out/404.html`,
+which GitHub Pages serves for unknown paths.
 
-This project is built with .
+## Deployment
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs
+`npm run build` and publishes the exported `out/` directory to GitHub Pages.
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/8c90108e-8239-413a-97c8-c3407d9437c8) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+The site is statically exported (`output: "export"` in `next.config.mjs`), so
+server-only Next.js features — API routes, server actions, ISR, middleware and
+the Image Optimization API — are not available. `next/image` is configured with
+`unoptimized: true` for the same reason.

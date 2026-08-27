@@ -3,6 +3,8 @@
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
+import FounderMessage from "@/components/FounderMessage";
+import OpenDemandsTeaser from "@/components/OpenDemandsTeaser";
 import ContactSection from "@/components/ContactSection";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -17,7 +19,9 @@ const Index = () => {
       <main className="flex-grow">
         <HeroSection />
         <Statistics />
+        <OpenDemandsTeaser />
         <AboutSection />
+        <FounderMessage variant="compact" />
         <ServicesSection />
         <Testimonials />
         <ContactSection />

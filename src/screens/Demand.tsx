@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ActiveDemands from "@/components/ActiveDemands";
 
 const demandCategories = [
   {
@@ -114,9 +115,20 @@ const Demand = () => {
           </div>
         </section>
 
+        <ActiveDemands />
+
         {/* Demand Categories */}
         <section className="py-16 px-4 md:px-8 bg-ips-neutral-50">
           <div className="container mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <h2 className="text-3xl md:text-4xl font-display font-semibold text-ips-neutral-900 mb-4">
+                Sectors We Recruit For
+              </h2>
+              <p className="text-lg text-ips-neutral-800/80">
+                Beyond the openings above, these are the sectors we place
+                workers in year-round. Get in touch to register your interest.
+              </p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {demandCategories.map((category, index) => {
                 const Icon = category.icon;

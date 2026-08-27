@@ -23,8 +23,8 @@ const AboutSection = () => {
                 className="rounded-lg shadow-elegant object-cover w-full h-auto"
               />
             </div>
-            <div className="absolute bottom-0 right-0 transform translate-y-1/4 translate-x-1/4 w-1/2 h-1/2 bg-ips-blue/10 rounded-lg -z-10"></div>
-            <div className="absolute top-0 left-0 transform -translate-y-1/4 -translate-x-1/4 w-1/2 h-1/2 bg-ips-blue-light/20 rounded-lg -z-10"></div>
+            <div className="hidden lg:block absolute bottom-0 right-0 transform translate-y-1/4 translate-x-1/4 w-1/2 h-1/2 bg-ips-blue/10 rounded-lg -z-10"></div>
+            <div className="hidden lg:block absolute top-0 left-0 transform -translate-y-1/4 -translate-x-1/4 w-1/2 h-1/2 bg-ips-blue-light/20 rounded-lg -z-10"></div>
           </div>
           
           <div className="space-y-8">
