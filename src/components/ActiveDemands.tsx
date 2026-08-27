@@ -29,6 +29,21 @@ const formatDate = (iso: string) =>
     year: "numeric",
   });
 
+const formatMonth = (ym: string) =>
+  new Date(`${ym}-01T00:00:00`).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+  });
+
+/** Interview timing as published: exact days when fixed, otherwise the month. */
+const interviewText = (demand: Demand) => {
+  if (demand.interviewFrom && demand.interviewTo) {
+    return `${formatDate(demand.interviewFrom)} – ${formatDate(demand.interviewTo)}`;
+  }
+  if (demand.interviewMonth) return formatMonth(demand.interviewMonth);
+  return "Dates to be announced";
+};
+
 const statusStyles: Record<DemandStatus, { label: string; className: string }> = {
   open: {
     label: "Interviews open",
@@ -91,7 +106,6 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
   const vacancies = totalVacancies(demand);
   const status = useDemandStatus(demand);
   const isClosed = status === "closed";
-  const isSample = Boolean(demand.isSample);
 
   return (
     <article
@@ -134,92 +148,42 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
               )}
             </div>
           </div>
-          {isSample ? (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-amber-100 text-amber-900">
-              Sample listing
-            </span>
-          ) : (
-            <StatusBadge status={status} />
-          )}
+          <StatusBadge status={status} />
         </div>
       </div>
 
       {/* Positions */}
       <div className="p-5 md:p-6 pb-2">
-        <h4 className="font-medium text-ips-neutral-900 mb-4">
+        <h4 className="font-medium text-ips-neutral-900 mb-2">
           Positions &amp; monthly salary
         </h4>
-        {/* Stacked on mobile: a scrolling table would push salary — the figure
-            that matters most — off screen. */}
-        <ul className="sm:hidden space-y-3">
+        {/* Two columns from md up: with six positions a single-column table was
+            the tallest block on the card. Salary sits on one line. */}
+        <ul className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8">
           {demand.positions.map((position) => (
             <li
               key={position.title}
-              className="p-4 rounded-lg bg-ips-neutral border border-ips-neutral-200"
+              className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3 py-2.5 border-t border-ips-neutral-200"
             >
-              <p className="text-ips-neutral-900 font-medium">
+              <span className="text-ips-neutral-900 font-medium min-w-0">
                 {position.title}
-              </p>
-              <div className="flex items-end justify-between gap-4 mt-2">
-                <span className="text-sm text-ips-neutral-800/70">
-                  {position.male + position.female}{" "}
-                  {position.male + position.female === 1
-                    ? "vacancy"
-                    : "vacancies"}
+                <span className="text-ips-neutral-800/60 font-normal">
+                  {" "}
+                  ×{position.male + position.female}
                 </span>
-                <span className="text-right">
-                  <span className="block text-ips-blue-dark font-semibold whitespace-nowrap">
-                    {demand.currency} {position.salary.toLocaleString("en-US")}
-                  </span>
-                  <span className="block text-sm text-ips-neutral-800/70 whitespace-nowrap">
-                    NPR {position.salaryNpr.toLocaleString("en-US")}
-                  </span>
+              </span>
+              <span className="text-left sm:text-right whitespace-nowrap flex-shrink-0">
+                <span className="text-ips-blue-dark font-semibold">
+                  {demand.currency} {position.salary.toLocaleString("en-US")}
                 </span>
-              </div>
+                <span className="text-sm text-ips-neutral-800/60">
+                  {" "}
+                  · Rs {position.salaryNpr.toLocaleString("en-US")}
+                </span>
+              </span>
             </li>
           ))}
         </ul>
-
-        <div className="hidden sm:block overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-ips-neutral-200">
-                <th className="py-3 pr-4 text-sm font-medium text-ips-neutral-800/70">
-                  Position
-                </th>
-                <th className="py-3 px-4 text-sm font-medium text-ips-neutral-800/70 text-center">
-                  Vacancies
-                </th>
-                <th className="py-3 pl-4 text-sm font-medium text-ips-neutral-800/70 text-right">
-                  Monthly salary
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {demand.positions.map((position) => (
-                <tr
-                  key={position.title}
-                  className="border-b border-ips-neutral-100 last:border-0 transition-colors hover:bg-ips-neutral/60"
-                >
-                  <td className="py-2.5 pr-4 text-ips-neutral-900 font-medium">
-                    {position.title}
-                  </td>
-                  <td className="py-2.5 px-4 text-ips-neutral-800 text-center">
-                    {position.male + position.female}
-                  </td>
-                  <td className="py-2.5 pl-4 text-right">
-                    <span className="text-ips-blue-dark font-semibold whitespace-nowrap">
-                      {demand.currency} {position.salary.toLocaleString("en-US")}
-                    </span>
-                    <span className="block text-sm text-ips-neutral-800/70 whitespace-nowrap">
-                      NPR {position.salaryNpr.toLocaleString("en-US")}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
 
         <p className="text-sm text-ips-neutral-800/70 mt-4">
           Minimum qualification: {demand.minimumQualification}
@@ -306,11 +270,9 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
       {/* Interview + CTA */}
       <div className="px-5 md:px-6 py-4 bg-ips-neutral border-t border-ips-neutral-200 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-ips-neutral-800/70">
-            {isSample ? "Example interview window" : "Interview"}
-          </p>
+          <p className="text-sm text-ips-neutral-800/70">Interview</p>
           <p className="text-ips-neutral-900 font-medium">
-            {formatDate(demand.interviewFrom)} – {formatDate(demand.interviewTo)}
+            {interviewText(demand)}
             {demand.interviewBs && (
               <span className="text-ips-neutral-800/70 font-normal">
                 {" "}
@@ -322,12 +284,7 @@ const DemandCard = ({ demand }: { demand: Demand }) => {
             {demand.interviewLocation}
           </p>
         </div>
-        {isSample ? (
-          <Link href="/contact" className="btn-secondary inline-flex items-center gap-2">
-            Register your interest
-            <ArrowRight size={18} />
-          </Link>
-        ) : isClosed ? (
+        {isClosed ? (
           <span
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium bg-ips-neutral-200 text-ips-neutral-500 cursor-not-allowed"
             aria-disabled="true"

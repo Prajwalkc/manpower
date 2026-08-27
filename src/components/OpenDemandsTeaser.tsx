@@ -10,14 +10,23 @@ import {
   type Demand,
 } from "@/data/demands";
 
-const formatRange = (from: string, to: string) => {
-  const opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
-  const f = new Date(`${from}T00:00:00`).toLocaleDateString("en-GB", opts);
-  const t = new Date(`${to}T00:00:00`).toLocaleDateString("en-GB", {
-    ...opts,
-    year: "numeric",
-  });
-  return `${f} – ${t}`;
+const interviewText = (demand: Demand) => {
+  if (demand.interviewFrom && demand.interviewTo) {
+    const opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
+    const f = new Date(`${demand.interviewFrom}T00:00:00`).toLocaleDateString("en-GB", opts);
+    const t = new Date(`${demand.interviewTo}T00:00:00`).toLocaleDateString("en-GB", {
+      ...opts,
+      year: "numeric",
+    });
+    return `${f} – ${t}`;
+  }
+  if (demand.interviewMonth) {
+    return new Date(`${demand.interviewMonth}-01T00:00:00`).toLocaleDateString("en-GB", {
+      month: "long",
+      year: "numeric",
+    });
+  }
+  return "Dates to be announced";
 };
 
 /** Lowest advertised salary across a demand's positions. */
@@ -88,9 +97,7 @@ const OpenDemandsTeaser = () => {
     );
   }
 
-  // Only genuine vacancies may be counted as open positions.
-  const real = open.filter((d) => !d.isSample);
-  const totalRoles = real.reduce((sum, d) => sum + totalVacancies(d), 0);
+  const totalRoles = open.reduce((sum, d) => sum + totalVacancies(d), 0);
 
   return (
     <section
@@ -137,14 +144,9 @@ const OpenDemandsTeaser = () => {
               href="/demand"
               className="group block p-6 rounded-xl bg-ips-neutral border border-ips-neutral-200 transition-all hover:shadow-elegant hover:border-ips-blue/30"
             >
-              <h3 className="font-display text-xl font-medium text-ips-neutral-900 mb-1 group-hover:text-ips-blue transition-colors">
+              <h3 className="font-display text-xl font-medium text-ips-neutral-900 mb-3 group-hover:text-ips-blue transition-colors">
                 {demand.employer}
               </h3>
-              {demand.isSample && (
-                <p className="text-xs font-medium text-amber-800 mb-2">
-                  Sample listing — not an active vacancy
-                </p>
-              )}
 
               <div className="space-y-2 text-sm text-ips-neutral-800/80">
                 <p className="inline-flex items-center gap-2">
@@ -162,7 +164,7 @@ const OpenDemandsTeaser = () => {
                     size={15}
                     className="text-ips-blue flex-shrink-0"
                   />
-                  Interviews {formatRange(demand.interviewFrom, demand.interviewTo)}
+                  Interviews {interviewText(demand)}
                 </p>
               </div>
 
