@@ -1,0 +1,99 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { COMPANY, DOWNLOADS, waLink } from "@/config/site";
+import { WhatsAppIcon } from "./Icons";
+
+const NAV = [
+  { href: "/#request", label: "Request workers" },
+  { href: "/employers/", label: "For employers" },
+  { href: "/demand/", label: "Demands" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
+];
+
+/**
+ * Transparent over the navy hero, solid once the page scrolls. Every page
+ * opens on a navy hero, so the light text is always readable at the top.
+ */
+export default function SiteHeader() {
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const f = () => setSolid(window.scrollY > 40);
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+
+  // Close the mobile menu when the route changes.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const current = (href: string): "page" | undefined =>
+    href !== "/#request" && pathname === href ? "page" : undefined;
+
+  return (
+    <header className={`hdr${solid ? " solid" : ""}${open ? " open" : ""}`}>
+      <a className="skip" href="#main">Skip to content</a>
+      <div className="wrap">
+        <Link className="brand" href="/" aria-label={`${COMPANY.brand} home`}>
+          <img className="lm-w" src="/brand/logo-mark-white.svg" alt="" width={36} height={36} />
+          <img className="lm-c" src="/brand/logo-mark.svg" alt="" width={36} height={36} />
+          <span>
+            <b>{COMPANY.brand}</b>
+            <small>{COMPANY.legalName}</small>
+          </span>
+        </Link>
+        <nav className="nav" aria-label="Main">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={current(n.href)}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="tools">
+          <a className="ar" href={DOWNLOADS.profileAr.href} lang="ar" dir="rtl" title="Company profile in Arabic (PDF)">
+            العربية
+          </a>
+          <Link className="hdr-cta" href="/#request">Request workers</Link>
+          <button
+            className="menu"
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="drawer"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <i /><i /><i />
+          </button>
+        </div>
+      </div>
+      <div className="drawer" id="drawer" hidden={!open}>
+        {NAV.map((n) => (
+          <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
+            {n.label}
+          </Link>
+        ))}
+        <a className="btn btn-green" href={waLink()}>
+          <WhatsAppIcon />
+          WhatsApp us
+        </a>
+      </div>
+    </header>
+  );
+}

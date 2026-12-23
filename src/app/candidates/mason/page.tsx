@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Mason from "@/screens/candidates/Mason";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Mason Candidates",
-  description:
-    "Experienced masons available for international placement.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <Mason />;
+  return <MovedPage to="/employers/" label="Trades we supply" />;
 }

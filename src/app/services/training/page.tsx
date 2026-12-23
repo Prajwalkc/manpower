@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import SkillsTraining from "@/screens/SkillsTraining";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Skills Training",
-  description:
-    "Professional development and pre-departure training for placed candidates.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <SkillsTraining />;
+  return <MovedPage to="/employers/" label="Our services for employers" />;
 }

@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Candidates from "@/screens/Candidates";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Candidates",
-  description:
-    "Browse available candidates by trade and skill category.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <Candidates />;
+  return <MovedPage to="/employers/" label="Trades we supply" />;
 }

@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import InternationalPlacement from "@/screens/InternationalPlacement";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "International Placement",
-  description:
-    "Global job opportunities for skilled and semi-skilled Nepali workers.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <InternationalPlacement />;
+  return <MovedPage to="/employers/" label="Our services for employers" />;
 }

@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import EthicalRecruitment from "@/screens/EthicalRecruitment";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Ethical Recruitment",
-  description:
-    "Fair, transparent and compliant hiring practices at every step.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <EthicalRecruitment />;
+  return <MovedPage to="/employers/" label="Our services for employers" />;
 }

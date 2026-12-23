@@ -1,12 +1,32 @@
 import type { Metadata } from "next";
-import Contact from "@/screens/Contact";
+import { ContactBlock, OfficeSection, PageHero, RequestSection } from "@/components/site/Sections";
+import { WhatsAppIcon } from "@/components/site/Icons";
+import { CONTACT, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Get in touch with IPS Manpower in Kathmandu, Nepal.",
+  title: "Contact",
+  description: "Email, WhatsApp or call IPS Manpower in Kathmandu. Send your demand letter and we reply within 24 hours.",
 };
 
 export default function Page() {
-  return <Contact />;
+  return (
+    <>
+      <PageHero
+        kicker="Contact"
+        title={<>Talk to our <i>Kathmandu office.</i></>}
+        lede="Send your demand letter, ask about a trade or a market, or arrange a visit. One office, one team, and a reply within 24 hours on working days."
+        aside={
+          <div className="ph-quick">
+            <a href={`mailto:${CONTACT.email}`}><small>Email</small>{CONTACT.email}</a>
+            <a href={waLink()}><small>WhatsApp</small><span><WhatsAppIcon />{CONTACT.whatsappDisplay}</span></a>
+            <a href={`tel:${CONTACT.phone}`}><small>Phone</small>{CONTACT.phoneDisplay}</a>
+            <p className="ph-hours">{CONTACT.hours}</p>
+          </div>
+        }
+      />
+      <RequestSection />
+      <ContactBlock id="office" />
+      <OfficeSection withContactLink={false} />
+    </>
+  );
 }

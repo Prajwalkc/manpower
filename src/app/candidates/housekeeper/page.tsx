@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Housekeeper from "@/screens/candidates/Housekeeper";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Housekeeper Candidates",
-  description:
-    "Experienced housekeeping staff available for international placement.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <Housekeeper />;
+  return <MovedPage to="/employers/" label="Trades we supply" />;
 }

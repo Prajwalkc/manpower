@@ -64,11 +64,15 @@ export interface Demand {
     employerPays: string[];
     workerPays: string[];
   };
+  /** Force the listing to show as closed, whatever its dates say. */
+  closed?: boolean;
 }
 
 const liveDemands: Demand[] = [
   {
     id: "sri-murni-electronics-malaysia",
+    // Malaysia intake is paused: never show this one as open.
+    closed: true,
     employer: "Sri Murni Electronics Sdn. Bhd.",
     country: "Malaysia",
     city: "Selangor",
@@ -206,6 +210,8 @@ const liveDemands: Demand[] = [
   },
   {
     id: "construct-nord-romania",
+    // Romania is not a current market: never show this one as open.
+    closed: true,
     employer: "Construct Nord S.R.L.",
     country: "Romania",
     city: "Bucharest",
@@ -311,6 +317,7 @@ export type DemandStatus = "open" | "closing" | "closed";
  * claiming to be open after its interview window passes without a redeploy.
  */
 export const demandStatus = (demand: Demand, now: Date): DemandStatus => {
+  if (demand.closed) return "closed";
   const closesOn = demand.validUntil ?? demand.interviewTo;
   // No closing date published — treat as open until one is added.
   if (!closesOn) return "open";

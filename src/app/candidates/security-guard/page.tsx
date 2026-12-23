@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import SecurityGuard from "@/screens/candidates/SecurityGuard";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Security Guard Candidates",
-  description:
-    "Trained security guards available for international placement.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <SecurityGuard />;
+  return <MovedPage to="/employers/" label="Trades we supply" />;
 }

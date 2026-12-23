@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Electrician from "@/screens/candidates/Electrician";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Electrician Candidates",
-  description:
-    "Certified electricians available for international placement.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <Electrician />;
+  return <MovedPage to="/employers/" label="Trades we supply" />;
 }

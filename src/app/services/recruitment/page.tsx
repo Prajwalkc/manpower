@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import RecruitmentAndSelection from "@/screens/RecruitmentAndSelection";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Recruitment & Selection",
-  description:
-    "Sourcing, screening and placing the right talent for your organisation.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <RecruitmentAndSelection />;
+  return <MovedPage to="/employers/" label="Our services for employers" />;
 }

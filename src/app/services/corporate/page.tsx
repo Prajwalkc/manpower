@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import CorporateStaffing from "@/screens/CorporateStaffing";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Corporate Staffing",
-  description:
-    "Business workforce solutions tailored to your staffing requirements.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <CorporateStaffing />;
+  return <MovedPage to="/employers/" label="Our services for employers" />;
 }

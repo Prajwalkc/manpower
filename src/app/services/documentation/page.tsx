@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import DocumentationSupport from "@/screens/DocumentationSupport";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Documentation Support",
-  description:
-    "Visa, permits and paperwork handled end to end for workers and employers.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <DocumentationSupport />;
+  return <MovedPage to="/employers/" label="Our services for employers" />;
 }

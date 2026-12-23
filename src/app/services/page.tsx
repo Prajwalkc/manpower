@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Services from "@/screens/Services";
+import MovedPage from "@/components/site/MovedPage";
 
-export const metadata: Metadata = {
-  title: "Our Services",
-  description:
-    "End-to-end manpower services: recruitment, international placement, documentation, corporate staffing, training and ethical hiring.",
-};
+export const metadata: Metadata = { title: "Moved", robots: { index: false } };
 
 export default function Page() {
-  return <Services />;
+  return <MovedPage to="/employers/" label="Our services for employers" />;
 }
