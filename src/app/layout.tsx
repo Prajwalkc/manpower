@@ -5,6 +5,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import Reveal from "@/components/site/Reveal";
 import { COMPANY, CONTACT, LICENCE } from "@/config/site";
+import { share } from "@/config/seo";
 import "@/styles/site.css";
 
 const GA_MEASUREMENT_ID = "G-8F8174KY55";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s · IPS Manpower",
   },
   description:
-    "Government of Nepal licensed recruitment agency (licence 424/060/061). Trade-tested construction, facilities, hospitality and logistics workers for employers in the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain.",
+    "Government of Nepal licensed agency (licence 424/060/061) supplying trade-tested Nepali construction, facilities, hospitality and logistics workers to employers in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan. We reply within 24 hours.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -27,13 +28,10 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
-  openGraph: {
-    type: "website",
-    siteName: COMPANY.brand,
-    title: "IPS Manpower · Licensed Nepali recruitment for Gulf employers",
-    description: "Trade-tested Nepali workers for GCC employers.",
-    url: "https://www.ipsmanpower.com/",
-  },
+  ...share(
+    "IPS Manpower · Licensed Nepali recruitment for Gulf employers",
+    "Government of Nepal licensed agency (licence 424/060/061) supplying trade-tested Nepali construction, facilities, hospitality and logistics workers to employers in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan. We reply within 24 hours.",
+  ),
 };
 
 export const viewport: Viewport = {

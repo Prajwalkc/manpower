@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/config/seo";
 import DemandList from "@/components/site/DemandList";
 import Link from "next/link";
 import { PageHero } from "@/components/site/Sections";
@@ -7,7 +8,8 @@ import { CONTACT, DEMANDS_CONFIRMED } from "@/config/site";
 
 export const metadata: Metadata = {
   title: DEMANDS_CONFIRMED ? "Current demands" : "Example demands",
-  description: "Approved overseas job demands handled by IPS Manpower, with positions, salaries, terms and who pays which costs.",
+  description: "Approved overseas job demands handled by IPS Manpower, with positions, salaries, terms and which costs the employer and the worker pay.",
+  ...share("Current demands · IPS Manpower", "Approved overseas job demands handled by IPS Manpower, with positions, salaries, terms and which costs the employer and the worker pay.", "/demand/"),
 };
 
 export default function Page() {

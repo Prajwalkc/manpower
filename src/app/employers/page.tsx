@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/config/seo";
 import Link from "next/link";
 import { Commitment, ContactBlock, PageHero } from "@/components/site/Sections";
 import { ArrowIcon, WhatsAppIcon } from "@/components/site/Icons";
@@ -7,7 +8,8 @@ import { CONTACT, waLink } from "@/config/site";
 export const metadata: Metadata = {
   title: "For employers",
   description:
-    "How Gulf employers hire Nepali workers through IPS Manpower: the six steps from demand letter to deployment, the documents to send, and our ethical recruitment commitment.",
+    "The six steps from your demand letter to your workers' arrival, who does what, and our ethical recruitment commitment. Government of Nepal licence 424/060/061.",
+  ...share("Hiring Nepali workers · How it works with IPS Manpower", "The six steps from your demand letter to your workers' arrival, who does what, and our ethical recruitment commitment. Government of Nepal licence 424/060/061.", "/employers/"),
 };
 
 /* Wording below follows the approved company profile in the sales kit. */

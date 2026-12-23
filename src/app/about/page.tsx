@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { share } from "@/config/seo";
 import { OfficeSection, PageHero, Trust } from "@/components/site/Sections";
 import CountUp from "@/components/site/CountUp";
 import { COMPANY } from "@/config/site";
@@ -6,7 +7,8 @@ import { COMPANY } from "@/config/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "IPS Manpower was formed by the merger of six established Nepali agencies. A message from founder Rajan KC, our Government of Nepal licence, and our Kathmandu office.",
+    "Six established Nepali recruitment agencies merged under one Government of Nepal licence (424/060/061). A message from founder Rajan KC, our licence, and our Kathmandu office.",
+  ...share("About IPS Manpower · Six agencies, one licence", "Six established Nepali recruitment agencies merged under one Government of Nepal licence (424/060/061). A message from founder Rajan KC, our licence, and our Kathmandu office.", "/about/"),
 };
 
 /**

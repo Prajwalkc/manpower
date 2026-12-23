@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { share } from "@/config/seo";
 import { ContactBlock, OfficeSection, PageHero, RequestSection } from "@/components/site/Sections";
 import { WhatsAppIcon } from "@/components/site/Icons";
 import { CONTACT, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Email, WhatsApp or call IPS Manpower in Kathmandu. Send your demand letter and we reply within 24 hours.",
+  description: "Send your demand letter by email or WhatsApp, or call our Kathmandu office. We reply within 24 hours on working days.",
+  ...share("Contact IPS Manpower · Kathmandu, Nepal", "Send your demand letter by email or WhatsApp, or call our Kathmandu office. We reply within 24 hours on working days.", "/contact/"),
 };
 
 export default function Page() {
