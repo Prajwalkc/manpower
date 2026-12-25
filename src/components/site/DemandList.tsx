@@ -74,11 +74,11 @@ function Card({ d, status }: { d: Demand; status: DemandStatus }) {
  * as open once its date passes without a redeploy. The first render uses the
  * build time passed from the server, so server and client markup match.
  */
-export default function DemandList({ buildTime }: { buildTime: string }) {
+export default function DemandList({ buildTime, country }: { buildTime: string; country?: string }) {
   const [now, setNow] = useState(() => new Date(buildTime));
   useEffect(() => setNow(new Date()), []);
 
-  const withStatus = demands.map((d) => ({ d, s: demandStatus(d, now) }));
+  const withStatus = demands.filter((d) => !country || d.country === country).map((d) => ({ d, s: demandStatus(d, now) }));
   const current = withStatus.filter((x) => x.s !== "closed");
   const past = withStatus.filter((x) => x.s === "closed");
 

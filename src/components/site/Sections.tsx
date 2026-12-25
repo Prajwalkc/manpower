@@ -8,14 +8,14 @@ import RequestBuilder from "./RequestBuilder";
 
 /* Figures below come from the approved company profile in the sales kit. */
 
-export const MARKETS: { name: string; native?: string; lang?: string; note?: string }[] = [
-  { name: "United Arab Emirates", native: "الإمارات", lang: "ar" },
-  { name: "Saudi Arabia", native: "السعودية", lang: "ar" },
-  { name: "Qatar", native: "قطر", lang: "ar" },
-  { name: "Kuwait", native: "الكويت", lang: "ar" },
-  { name: "Oman", native: "عُمان", lang: "ar" },
-  { name: "Bahrain", native: "البحرين", lang: "ar" },
-  { name: "Japan", native: "日本", lang: "ja", note: "Specified Skilled Worker" },
+export const MARKETS: { name: string; native?: string; lang?: string; note?: string; slug?: string }[] = [
+  { name: "United Arab Emirates", native: "الإمارات", lang: "ar", slug: "uae" },
+  { name: "Saudi Arabia", native: "السعودية", lang: "ar", slug: "saudi-arabia" },
+  { name: "Qatar", native: "قطر", lang: "ar", slug: "qatar" },
+  { name: "Kuwait", native: "الكويت", lang: "ar", slug: "kuwait" },
+  { name: "Oman", native: "عُمان", lang: "ar", slug: "oman" },
+  { name: "Bahrain", native: "البحرين", lang: "ar", slug: "bahrain" },
+  { name: "Japan", native: "日本", lang: "ja", note: "Specified Skilled Worker", slug: "japan" },
   { name: "Malaysia", note: "Intake paused" },
 ];
 
@@ -163,7 +163,7 @@ export function Scope() {
         <ul className="mk-row" data-rv>
           {MARKETS.map((m) => (
             <li key={m.name} className={m.note?.includes("paused") ? "paused" : undefined}>
-              <b>{m.name}</b>
+              {m.slug ? <Link href={`/hire-nepali-workers/${m.slug}/`}><b>{m.name}</b></Link> : <b>{m.name}</b>}
               {m.native && <span className="mk-nat" lang={m.lang} dir={m.lang === "ar" ? "rtl" : undefined}>{m.native}</span>}
               {m.note && <em>{m.note}</em>}
             </li>

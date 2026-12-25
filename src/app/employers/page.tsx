@@ -3,10 +3,11 @@ import { share } from "@/config/seo";
 import Link from "next/link";
 import { Commitment, ContactBlock, PageHero } from "@/components/site/Sections";
 import { ArrowIcon, WhatsAppIcon } from "@/components/site/Icons";
-import { CONTACT, waLink } from "@/config/site";
+import Faq from "@/components/site/Faq";
+import { CONTACT, LICENCE, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "For employers",
+  title: "How to hire workers from Nepal · Recruitment agency in Kathmandu",
   description:
     "The six steps from your demand letter to your workers' arrival, who does what, and our ethical recruitment commitment. Government of Nepal licence 424/060/061.",
   ...share("Hiring Nepali workers · How it works with IPS Manpower", "The six steps from your demand letter to your workers' arrival, who does what, and our ethical recruitment commitment. Government of Nepal licence 424/060/061.", "/employers/"),
@@ -33,6 +34,19 @@ const STEPS: { t: string; when: string; who: "you" | "us" | "both"; d: string }[
 ];
 const WHO = { you: "Your part", us: "We handle it", both: "You + us" };
 
+const FAQ: [string, string][] = [
+  ["Is IPS Manpower a licensed agency?", `Yes. International Placement Services Pvt. Ltd. holds licence ${LICENCE.number} from Nepal’s Department of Foreign Employment, issued under the ${LICENCE.act}. It is renewed every year, and a copy can be sent with any agreement.`],
+  ["How long does it take to get workers from Nepal?", "Usually about 30 days from your demand letter, depending on visa processing in your country."],
+  ["What documents do I need to send?", "A demand letter with trades, numbers and salary; a power of attorney to IPS Manpower; a sample employment contract; your trade licence or CR copy; visa or work-permit approvals when issued; and your preferred interview dates."],
+  ["Who pays the visa and air ticket?", "Under Nepal’s free-visa, free-ticket policy for the GCC and Malaysia, the employer pays the visa and air ticket. We support the employer-pays principle, and workers are never charged more than the legal limit."],
+  ["Can we interview candidates before they travel?", "Yes. Your team can interview and select candidates in person at our office in Kalanki, Kathmandu, or by video."],
+  ["How are workers tested?", "Candidates are skill-tested in their trade, interviewed and reference-checked before you see them. Selected workers then complete medical checks and mandatory pre-departure orientation."],
+  ["Which countries and trades do you recruit for?", "The UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain, plus Japan under the Specified Skilled Worker programme. Trades cover construction and engineering, facilities and security, hospitality and food, and factory, logistics and transport."],
+  ["Can you supply workers in bulk?", "Yes. We supply bulk batches for construction projects and facilities-management contracts, as well as small teams."],
+  ["What happens after the workers arrive?", "We follow up after deployment, and workers abroad have a grievance channel. You keep one point of contact at our Kathmandu office."],
+  ["How do I start?", `Email your demand letter to ${CONTACT.email} or send it on WhatsApp to ${CONTACT.whatsappDisplay}. We reply within 24 hours on working days.`],
+];
+
 export default function Page() {
   return (
     <>
@@ -46,7 +60,8 @@ export default function Page() {
             <a href="#why"><span>01</span>Why employers choose us</a>
             <a href="#steps"><span>02</span>The six steps</a>
             <a href="#commitment"><span>03</span>Our commitment</a>
-            <a href="#contact"><span>04</span>Send your demand letter</a>
+            <a href="#faq"><span>04</span>Questions</a>
+            <a href="#contact"><span>05</span>Send your demand letter</a>
           </nav>
         }
       >
@@ -104,6 +119,7 @@ export default function Page() {
       </section>
 
       <Commitment />
+      <Faq items={FAQ} title={<>Hiring from Nepal, <em>answered.</em></>} />
       <ContactBlock />
     </>
   );

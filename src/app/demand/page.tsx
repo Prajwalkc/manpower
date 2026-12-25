@@ -7,7 +7,7 @@ import { ArrowIcon } from "@/components/site/Icons";
 import { CONTACT, DEMANDS_CONFIRMED } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: DEMANDS_CONFIRMED ? "Current demands" : "Example demands",
+  title: DEMANDS_CONFIRMED ? "Current job demands from Nepal" : "Example demands",
   description: "Approved overseas job demands handled by IPS Manpower, with positions, salaries, terms and which costs the employer and the worker pay.",
   ...share("Current demands · IPS Manpower", "Approved overseas job demands handled by IPS Manpower, with positions, salaries, terms and which costs the employer and the worker pay.", "/demand/"),
 };

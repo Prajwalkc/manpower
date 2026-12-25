@@ -5,7 +5,7 @@ import CountUp from "@/components/site/CountUp";
 import { COMPANY } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About us · Licensed recruitment agency in Kathmandu, Nepal",
   description:
     "Six established Nepali recruitment agencies merged under one Government of Nepal licence (424/060/061). A message from founder Rajan KC, our licence, and our Kathmandu office.",
   ...share("About IPS Manpower · Six agencies, one licence", "Six established Nepali recruitment agencies merged under one Government of Nepal licence (424/060/061). A message from founder Rajan KC, our licence, and our Kathmandu office.", "/about/"),
