@@ -60,7 +60,7 @@ export const waLink = (text?: string) =>
  * The job-seekers' portal. The "Find work" button, the menu link and the phone
  * strip all open this address. Change it here only.
  */
-export const JOBS_URL = "https://jobs.ipsmanpower.com";
+export const JOBS_URL = process.env.NEXT_PUBLIC_JOBS_URL || "https://jobs.ipsmanpower.com";
 /** Opens the jobs site straight on question 1 of the free CV maker. */
 export const JOBS_CV_URL = `${JOBS_URL}/register/work?from=website`;
 /** Same, with question 1 already answered. Codes come from the jobs site; unknown ones are ignored there. */
@@ -69,8 +69,11 @@ export const jobsCvUrl = (job?: string) => (job ? `${JOBS_CV_URL}&job=${encodeUR
 /**
  * THE SWITCH. false: every job-seeker link opens WhatsApp with a ready message.
  * true: they open the jobs site (JOBS_URL). Turn on only once jobs.ipsmanpower.com is online.
+ * Off unless NEXT_PUBLIC_JOBS_SITE_LIVE=true is set when building. For a local test with the
+ * worker app on this Mac, start the dev server with
+ *   NEXT_PUBLIC_JOBS_SITE_LIVE=true NEXT_PUBLIC_JOBS_URL=http://localhost:5176 npx next dev -p 3100
  */
-export const JOBS_SITE_LIVE = false;
+export const JOBS_SITE_LIVE = process.env.NEXT_PUBLIC_JOBS_SITE_LIVE === "true";
 
 const SEEK_WA = "नमस्ते, म विदेशमा काम खोज्दै छु।\nHello, I am looking for work abroad.";
 
