@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, CONTACT, DOWNLOADS, LICENCE, waLink } from "@/config/site";
+import { COMPANY, CONTACT, DOWNLOADS, JOBS_URL, LICENCE, waLink } from "@/config/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import RouteMap from "./RouteMap";
 import CountUp from "./CountUp";
@@ -60,8 +60,9 @@ export function HomeHero() {
         </p>
         <div className="ctas">
           <Link className="btn btn-light" href="#request">Request workers <ArrowIcon /></Link>
-          <a className="btn btn-ghost" href={waLink()}><WhatsAppIcon />WhatsApp {CONTACT.whatsappDisplay}</a>
+          <a className="btn btn-gold" href={JOBS_URL}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
         </div>
+        <p className="hero-wa"><a href={waLink()}><WhatsAppIcon />WhatsApp {CONTACT.whatsappDisplay}</a></p>
         <div className="facts">
           <div><b><CountUp to={20} /><sup>+</sup></b><span>Years of experience</span></div>
           <div><b><CountUp to={5000} /><sup>+</sup></b><span>Workers placed</span></div>

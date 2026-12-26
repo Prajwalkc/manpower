@@ -55,3 +55,9 @@ export const DEMANDS_CONFIRMED = true;
 
 export const waLink = (text?: string) =>
   `https://wa.me/${CONTACT.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/**
+ * The job-seekers' portal. The "Find work" button, the menu link and the phone
+ * strip all open this address. Change it here only.
+ */
+export const JOBS_URL = "https://jobs.ipsmanpower.com";

@@ -3,11 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { COMPANY, DOWNLOADS, waLink } from "@/config/site";
+import { COMPANY, DOWNLOADS, JOBS_URL, waLink } from "@/config/site";
 import { WhatsAppIcon } from "./Icons";
 
+/** Job seekers' link: opens the jobs portal (JOBS_URL), not a page on this site. */
+const SEEK = { label: "काम खोज्दै?", full: "काम खोज्दै हुनुहुन्छ?", en: "Find work" };
+
+/** Phones only: a thin gold strip for job seekers on these pages (not on employer pages or the home page). */
+const STRIP_PAGES = ["/demand/", "/about/", "/contact/"];
+
 const NAV = [
-  { href: "/#request", label: "Request workers" },
   { href: "/employers/", label: "For employers" },
   { href: "/demand/", label: "Demands" },
   { href: "/about/", label: "About" },
@@ -44,12 +49,17 @@ export default function SiteHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const current = (href: string): "page" | undefined =>
-    href !== "/#request" && pathname === href ? "page" : undefined;
+  const current = (href: string): "page" | undefined => (pathname === href ? "page" : undefined);
 
   return (
     <header className={`hdr${solid ? " solid" : ""}${open ? " open" : ""}`}>
       <a className="skip" href="#main">Skip to content</a>
+      {STRIP_PAGES.includes(pathname) && (
+        <a className="seek-strip" href={JOBS_URL}>
+          <span className="ss-q"><span lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</span><small>For job seekers</small></span>
+          <span className="ss-go" lang="ne">यहाँ थिच्नुहोस् →</span>
+        </a>
+      )}
       <div className="wrap">
         <Link className="brand" href="/" aria-label={`${COMPANY.brand} home`}>
           <img className="lm-w" src="/brand/logo-mark-white.svg" alt="" width={36} height={36} />
@@ -60,6 +70,7 @@ export default function SiteHeader() {
           </span>
         </Link>
         <nav className="nav" aria-label="Main">
+          <a href={JOBS_URL} lang="ne" title="Find work: for job seekers">{SEEK.label}</a>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={current(n.href)}>
               {n.label}
@@ -84,6 +95,8 @@ export default function SiteHeader() {
         </div>
       </div>
       <div className="drawer" id="drawer" hidden={!open}>
+        <Link href="/#request" onClick={() => setOpen(false)}>Request workers</Link>
+        <a className="dr-seek" href={JOBS_URL}><span lang="ne">{SEEK.full}</span><small>{SEEK.en}</small></a>
         {NAV.map((n) => (
           <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
             {n.label}
