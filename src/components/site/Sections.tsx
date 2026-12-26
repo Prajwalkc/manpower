@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, CONTACT, DOWNLOADS, JOBS_CV_URL, LICENCE, waLink } from "@/config/site";
+import { COMPANY, CONTACT, DOWNLOADS, JOBS_CV_URL, LICENCE, jobsCvUrl, waLink } from "@/config/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import RouteMap from "./RouteMap";
 import CountUp from "./CountUp";
@@ -74,19 +74,41 @@ export function HomeHero() {
   );
 }
 
+/** The most requested jobs on the jobs site; each opens the CV maker with question 1 answered. */
+const SEEK_JOBS: [code: string, ne: string, en: string][] = [
+  ["packer", "प्याकर", "Packer"],
+  ["cashier", "क्यासियर", "Cashier"],
+  ["cleaner", "सफाइ", "Cleaner"],
+  ["housekeeper", "हाउसकिपिङ", "Housekeeper"],
+  ["factory_worker", "कारखाना", "Factory worker"],
+  ["chef_cook", "कुक", "Chef / cook"],
+  ["security_guard", "सुरक्षा गार्ड", "Security guard"],
+  ["driver_light", "ड्राइभर", "Driver"],
+];
+
 /** Home page band for job seekers. The CV maker itself lives on the jobs site. */
 export function SeekersBand() {
   return (
     <section className="seek" id="find-work" aria-labelledby="seek-title">
-      <div className="wrap seek-in" data-rv>
-        <div>
-          <p className="kicker">For job seekers</p>
-          <h2 id="seek-title" lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</h2>
-          <p className="seek-s">Make your free CV in 2 minutes. <span lang="ne">२ मिनेटमा आफ्नो निःशुल्क CV बनाउनुहोस्।</span></p>
+      <div className="wrap" data-rv>
+        <div className="seek-in">
+          <div>
+            <p className="kicker">For job seekers</p>
+            <h2 id="seek-title" lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</h2>
+            <p className="seek-s">Make your free CV in a few minutes. <span lang="ne">केही मिनेटमै आफ्नो निःशुल्क CV बनाउनुहोस्।</span></p>
+          </div>
+          <a className="btn btn-navy seek-btn" href={JOBS_CV_URL}>
+            <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
+          </a>
         </div>
-        <a className="btn btn-navy seek-btn" href={JOBS_CV_URL}>
-          <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
-        </a>
+        <div className="seek-jobs">
+          <p><span lang="ne">तपाईंको काम छान्नुहोस्</span> · Pick your work</p>
+          <ul>
+            {SEEK_JOBS.map(([code, ne, en]) => (
+              <li key={code}><a href={jobsCvUrl(code)}><span lang="ne">{ne}</span><small>{en}</small></a></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

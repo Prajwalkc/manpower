@@ -1151,3 +1151,10 @@ ol.pillars p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(
 .seek-btn span[lang="ne"] { font-weight: 600; }
 .seek-btn .sep { width: 1px; height: 16px; background: oklch(100% 0 0 / .35); flex: none; }
 @media (max-width: 840px) { .seek-btn { width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px 10px; } .seek-btn span[lang="ne"] { flex-basis: 100%; text-align: center; } .seek-btn .sep { display: none; } }
+.seek-jobs { margin-top: 36px; padding-top: 28px; border-top: 1px solid oklch(30% 0.06 257 / .25); }
+.seek-jobs p { margin: 0 0 14px; font-size: 14.5px; font-weight: 500; }
+.seek-jobs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.seek-jobs a { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 16px; border: 1px solid oklch(30% 0.06 257 / .45); border-radius: 2px; text-decoration: none; color: var(--navy); font-weight: 600; transition: background .2s, color .2s; }
+.seek-jobs a:hover { background: var(--navy); color: var(--cream); }
+.seek-jobs small { font-size: 13px; font-weight: 400; opacity: .8; }
+@media (max-width: 840px) { .seek-jobs ul { display: grid; grid-template-columns: 1fr 1fr; } .seek-jobs a { width: 100%; flex-direction: column; gap: 2px; padding: 12px 14px; } }

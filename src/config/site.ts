@@ -62,4 +62,6 @@ export const waLink = (text?: string) =>
  */
 export const JOBS_URL = "https://jobs.ipsmanpower.com";
 /** Opens the jobs site straight on question 1 of the free CV maker. */
-export const JOBS_CV_URL = `${JOBS_URL}/cv?src=website`;
+export const JOBS_CV_URL = `${JOBS_URL}/register/work?from=website`;
+/** Same, with question 1 already answered. Codes come from the jobs site; unknown ones are ignored there. */
+export const jobsCvUrl = (job?: string) => (job ? `${JOBS_CV_URL}&job=${encodeURIComponent(job)}` : JOBS_CV_URL);
