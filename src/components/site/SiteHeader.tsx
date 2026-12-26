@@ -9,8 +9,8 @@ import { WhatsAppIcon } from "./Icons";
 /** Job seekers' link: opens the jobs portal (JOBS_URL), not a page on this site. */
 const SEEK = { label: "काम खोज्दै?", full: "काम खोज्दै हुनुहुन्छ?", en: "Find work" };
 
-/** Phones only: a thin gold strip for job seekers on these pages (not on employer pages or the home page). */
-const STRIP_PAGES = ["/demand/", "/about/", "/contact/"];
+/** Phones only: a thin gold strip for job seekers on these pages (not on Demands, employer pages or the home page). */
+const STRIP_PAGES = ["/about/", "/contact/"];
 
 const NAV = [
   { href: "/employers/", label: "For employers" },
