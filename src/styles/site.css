@@ -1159,3 +1159,19 @@ ol.pillars p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(
 .seek-jobs small { font-size: 13px; font-weight: 400; opacity: .8; }
 @media (max-width: 840px) { .seek-jobs ul { display: grid; grid-template-columns: 1fr 1fr; } .seek-jobs a { width: 100%; flex-direction: column; gap: 2px; padding: 12px 14px; } }
 .seek-ne { display: inline-flex; align-items: center; gap: 12px; }
+
+/* ---------- buttons: soft corners, and a light lift on the solid ones ---------- */
+.btn, .hdr-cta, .lic-zoom { border-radius: 8px; }
+.chip, .inp, .seek-jobs a, .trade li { border-radius: 6px; }
+.btn { transition: background .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s; }
+.btn-light, .btn-navy, .btn-green, .btn-gold {
+  box-shadow: 0 1px 2px oklch(18% 0.05 257 / .16), 0 6px 16px -6px oklch(18% 0.05 257 / .38);
+}
+.btn-light:hover, .btn-navy:hover, .btn-green:hover, .btn-gold:hover {
+  box-shadow: 0 2px 4px oklch(18% 0.05 257 / .18), 0 10px 22px -8px oklch(18% 0.05 257 / .45);
+  transform: translateY(-1px);
+}
+.btn:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transform: none; } }
+.wa-bar { border-radius: 10px; overflow: hidden; }
+.wa-bar a:first-child { border-radius: 0; }
