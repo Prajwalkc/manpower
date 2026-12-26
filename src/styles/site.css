@@ -1140,3 +1140,14 @@ ol.pillars p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(
   .hdr.open .seek-strip { display: none; }
   .hdr:has(.seek-strip) ~ #main .phero { padding-top: 156px; }
 }
+.seek { background: var(--gold); color: var(--navy); padding: clamp(56px, 6vw, 84px) 0; }
+.seek-in { display: flex; align-items: center; justify-content: space-between; gap: 32px 56px; flex-wrap: wrap; }
+.seek .kicker { color: var(--navy); }
+.seek .kicker::before { background: var(--navy); }
+.seek h2 { margin-top: 16px; font: 700 clamp(30px, 3.4vw, 46px)/1.25 var(--sans); color: var(--navy); }
+.seek-s { margin: 10px 0 0; font-size: 18px; max-width: 52ch; }
+.seek-s span { display: block; font-weight: 500; }
+.seek-btn { padding: 20px 28px; font-size: 16.5px; }
+.seek-btn span[lang="ne"] { font-weight: 600; }
+.seek-btn .sep { width: 1px; height: 16px; background: oklch(100% 0 0 / .35); flex: none; }
+@media (max-width: 840px) { .seek-btn { width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px 10px; } .seek-btn span[lang="ne"] { flex-basis: 100%; text-align: center; } .seek-btn .sep { display: none; } }

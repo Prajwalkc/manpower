@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, CONTACT, DOWNLOADS, JOBS_URL, LICENCE, waLink } from "@/config/site";
+import { COMPANY, CONTACT, DOWNLOADS, JOBS_CV_URL, LICENCE, waLink } from "@/config/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import RouteMap from "./RouteMap";
 import CountUp from "./CountUp";
@@ -60,7 +60,7 @@ export function HomeHero() {
         </p>
         <div className="ctas">
           <Link className="btn btn-light" href="#request">Request workers <ArrowIcon /></Link>
-          <a className="btn btn-gold" href={JOBS_URL}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
+          <a className="btn btn-gold" href={JOBS_CV_URL}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
         </div>
         <p className="hero-wa"><a href={waLink()}><WhatsAppIcon />WhatsApp {CONTACT.whatsappDisplay}</a></p>
         <div className="facts">
@@ -69,6 +69,24 @@ export function HomeHero() {
           <div><b><CountUp to={25} /><sup>+</sup></b><span>Countries served</span></div>
           <div className="lic"><LicenceViewer /></div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Home page band for job seekers. The CV maker itself lives on the jobs site. */
+export function SeekersBand() {
+  return (
+    <section className="seek" id="find-work" aria-labelledby="seek-title">
+      <div className="wrap seek-in" data-rv>
+        <div>
+          <p className="kicker">For job seekers</p>
+          <h2 id="seek-title" lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</h2>
+          <p className="seek-s">Make your free CV in 2 minutes. <span lang="ne">२ मिनेटमा आफ्नो निःशुल्क CV बनाउनुहोस्।</span></p>
+        </div>
+        <a className="btn btn-navy seek-btn" href={JOBS_CV_URL}>
+          <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
+        </a>
       </div>
     </section>
   );

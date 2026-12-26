@@ -61,3 +61,5 @@ export const waLink = (text?: string) =>
  * strip all open this address. Change it here only.
  */
 export const JOBS_URL = "https://jobs.ipsmanpower.com";
+/** Opens the jobs site straight on question 1 of the free CV maker. */
+export const JOBS_CV_URL = `${JOBS_URL}/cv?src=website`;
