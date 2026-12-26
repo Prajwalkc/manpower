@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, CONTACT, DOWNLOADS, JOBS_CV_URL, LICENCE, jobsCvUrl, waLink } from "@/config/site";
+import { COMPANY, CONTACT, DOWNLOADS, JOBS_SITE_LIVE, LICENCE, seekerHref, waLink } from "@/config/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import RouteMap from "./RouteMap";
 import CountUp from "./CountUp";
@@ -60,7 +60,7 @@ export function HomeHero() {
         </p>
         <div className="ctas">
           <Link className="btn btn-light" href="#request">Request workers <ArrowIcon /></Link>
-          <a className="btn btn-gold" href={JOBS_CV_URL}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
+          <a className="btn btn-gold" href={seekerHref()}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
         </div>
         <p className="hero-wa"><a href={waLink()}><WhatsAppIcon />WhatsApp {CONTACT.whatsappDisplay}</a></p>
         <div className="facts">
@@ -95,17 +95,27 @@ export function SeekersBand() {
           <div>
             <p className="kicker">For job seekers</p>
             <h2 id="seek-title" lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</h2>
-            <p className="seek-s">Make your free CV in a few minutes. <span lang="ne">केही मिनेटमै आफ्नो निःशुल्क CV बनाउनुहोस्।</span></p>
+            {JOBS_SITE_LIVE ? (
+              <p className="seek-s">Make your free CV in a few minutes. <span lang="ne">केही मिनेटमै आफ्नो निःशुल्क CV बनाउनुहोस्।</span></p>
+            ) : (
+              <p className="seek-s">Send us a message on WhatsApp and our office will help you. <span lang="ne">हामीलाई WhatsApp मा सन्देश पठाउनुहोस्, हाम्रो कार्यालयले सहयोग गर्नेछ।</span></p>
+            )}
           </div>
-          <a className="btn btn-navy seek-btn" href={JOBS_CV_URL}>
-            <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
-          </a>
+          {JOBS_SITE_LIVE ? (
+            <a className="btn btn-navy seek-btn" href={seekerHref()}>
+              <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
+            </a>
+          ) : (
+            <a className="btn btn-navy seek-btn" href={seekerHref()}>
+              <span className="seek-ne"><WhatsAppIcon /><span lang="ne">WhatsApp मा सन्देश पठाउनुहोस्</span></span><i aria-hidden="true" className="sep" />Message us
+            </a>
+          )}
         </div>
         <div className="seek-jobs">
           <p><span lang="ne">तपाईंको काम छान्नुहोस्</span> · Pick your work</p>
           <ul>
             {SEEK_JOBS.map(([code, ne, en]) => (
-              <li key={code}><a href={jobsCvUrl(code)}><span lang="ne">{ne}</span><small>{en}</small></a></li>
+              <li key={code}><a href={seekerHref([code, ne, en])}><span lang="ne">{ne}</span><small>{en}</small></a></li>
             ))}
           </ul>
         </div>

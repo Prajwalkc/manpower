@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { COMPANY, DOWNLOADS, JOBS_URL, waLink } from "@/config/site";
+import { COMPANY, DOWNLOADS, seekerHomeHref, waLink } from "@/config/site";
 import { WhatsAppIcon } from "./Icons";
 
-/** Job seekers' link: opens the jobs portal (JOBS_URL), not a page on this site. */
+/** Job seekers' link: the jobs portal, or WhatsApp until it is online (see JOBS_SITE_LIVE). */
 const SEEK = { label: "काम खोज्दै?", full: "काम खोज्दै हुनुहुन्छ?", en: "Find work" };
 
 /** Phones only: a thin gold strip for job seekers on these pages (not on Demands, employer pages or the home page). */
@@ -55,7 +55,7 @@ export default function SiteHeader() {
     <header className={`hdr${solid ? " solid" : ""}${open ? " open" : ""}`}>
       <a className="skip" href="#main">Skip to content</a>
       {STRIP_PAGES.includes(pathname) && (
-        <a className="seek-strip" href={JOBS_URL}>
+        <a className="seek-strip" href={seekerHomeHref}>
           <span className="ss-q"><span lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</span><small>For job seekers</small></span>
           <span className="ss-go" lang="ne">यहाँ थिच्नुहोस् →</span>
         </a>
@@ -70,7 +70,7 @@ export default function SiteHeader() {
           </span>
         </Link>
         <nav className="nav" aria-label="Main">
-          <a href={JOBS_URL} lang="ne" title="Find work: for job seekers">{SEEK.label}</a>
+          <a href={seekerHomeHref} lang="ne" title="Find work: for job seekers">{SEEK.label}</a>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={current(n.href)}>
               {n.label}
@@ -96,7 +96,7 @@ export default function SiteHeader() {
       </div>
       <div className="drawer" id="drawer" hidden={!open}>
         <Link href="/#request" onClick={() => setOpen(false)}>Request workers</Link>
-        <a className="dr-seek" href={JOBS_URL}><span lang="ne">{SEEK.full}</span><small>{SEEK.en}</small></a>
+        <a className="dr-seek" href={seekerHomeHref}><span lang="ne">{SEEK.full}</span><small>{SEEK.en}</small></a>
         {NAV.map((n) => (
           <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
             {n.label}

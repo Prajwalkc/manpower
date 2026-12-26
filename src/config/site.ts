@@ -65,3 +65,20 @@ export const JOBS_URL = "https://jobs.ipsmanpower.com";
 export const JOBS_CV_URL = `${JOBS_URL}/register/work?from=website`;
 /** Same, with question 1 already answered. Codes come from the jobs site; unknown ones are ignored there. */
 export const jobsCvUrl = (job?: string) => (job ? `${JOBS_CV_URL}&job=${encodeURIComponent(job)}` : JOBS_CV_URL);
+
+/**
+ * THE SWITCH. false: every job-seeker link opens WhatsApp with a ready message.
+ * true: they open the jobs site (JOBS_URL). Turn on only once jobs.ipsmanpower.com is online.
+ */
+export const JOBS_SITE_LIVE = false;
+
+const SEEK_WA = "नमस्ते, म विदेशमा काम खोज्दै छु।\nHello, I am looking for work abroad.";
+
+/** Where a job seeker goes. job = [code, Nepali name, English name] from the picker. */
+export const seekerHref = (job?: readonly [string, string, string]) =>
+  JOBS_SITE_LIVE
+    ? jobsCvUrl(job?.[0])
+    : waLink(job ? `${SEEK_WA}\nकाम / Job: ${job[1]} / ${job[2]}` : SEEK_WA);
+
+/** Menu link and phone strip: the jobs site's home page, or WhatsApp. */
+export const seekerHomeHref = JOBS_SITE_LIVE ? JOBS_URL : waLink(SEEK_WA);
