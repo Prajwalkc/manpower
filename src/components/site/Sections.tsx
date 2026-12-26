@@ -86,39 +86,25 @@ const SEEK_JOBS: [code: string, ne: string, en: string][] = [
   ["driver_light", "ड्राइभर", "Driver"],
 ];
 
-/** Home page band for job seekers. The CV maker itself lives on the jobs site. */
+/** Home page strip for job seekers: slim and quiet, the site is mainly for employers. */
+const SEEK_CHIPS = SEEK_JOBS.filter(([code]) => ["packer", "cleaner", "factory_worker", "security_guard", "driver_light"].includes(code));
+
 export function SeekersBand() {
   return (
     <section className="seek" id="find-work" aria-labelledby="seek-title">
-      <div className="wrap" data-rv>
-        <div className="seek-in">
-          <div>
-            <p className="kicker">For job seekers</p>
-            <h2 id="seek-title" lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</h2>
-            {JOBS_SITE_LIVE ? (
-              <p className="seek-s">Make your free CV in a few minutes. <span lang="ne">केही मिनेटमै आफ्नो निःशुल्क CV बनाउनुहोस्।</span></p>
-            ) : (
-              <p className="seek-s">Send us a message on WhatsApp and our office will help you. <span lang="ne">हामीलाई WhatsApp मा सन्देश पठाउनुहोस्, हाम्रो कार्यालयले सहयोग गर्नेछ।</span></p>
-            )}
-          </div>
-          {JOBS_SITE_LIVE ? (
-            <a className="btn btn-navy seek-btn" href={seekerHref()}>
-              <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
-            </a>
-          ) : (
-            <a className="btn btn-navy seek-btn" href={seekerHref()}>
-              <span className="seek-ne"><WhatsAppIcon /><span lang="ne">WhatsApp मा सन्देश पठाउनुहोस्</span></span><i aria-hidden="true" className="sep" />Message us
-            </a>
-          )}
+      <div className="wrap seek-in">
+        <div className="seek-q">
+          <h2 id="seek-title"><span lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</span><small>Looking for work abroad?</small></h2>
         </div>
-        <div className="seek-jobs">
-          <p><span lang="ne">तपाईंको काम छान्नुहोस्</span> · Pick your work</p>
-          <ul>
-            {SEEK_JOBS.map(([code, ne, en]) => (
-              <li key={code}><a href={seekerHref([code, ne, en])}><span lang="ne">{ne}</span><small>{en}</small></a></li>
-            ))}
-          </ul>
-        </div>
+        <ul className="seek-jobs" aria-label="Pick your work">
+          {SEEK_CHIPS.map(([code, ne, en]) => (
+            <li key={code}><a href={seekerHref([code, ne, en])} title={en} lang="ne">{ne}</a></li>
+          ))}
+        </ul>
+        <a className="btn btn-green seek-btn" href={seekerHref()}>
+          {JOBS_SITE_LIVE ? <ArrowIcon /> : <WhatsAppIcon />}
+          <span>{JOBS_SITE_LIVE ? <><span lang="ne">निःशुल्क CV</span> · Free CV</> : <><span lang="ne">सन्देश पठाउनुहोस्</span> · Message us</>}</span>
+        </a>
       </div>
     </section>
   );

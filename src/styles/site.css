@@ -1140,22 +1140,21 @@ ol.pillars p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(
   .hdr.open .seek-strip { display: none; }
   .hdr:has(.seek-strip) ~ #main .phero { padding-top: 156px; }
 }
-.seek { background: var(--gold); color: var(--navy); padding: clamp(56px, 6vw, 84px) 0; }
-.seek-in { display: flex; align-items: center; justify-content: space-between; gap: 32px 56px; flex-wrap: wrap; }
-.seek .kicker { color: var(--navy); }
-.seek .kicker::before { background: var(--navy); }
-.seek h2 { margin-top: 16px; font: 700 clamp(30px, 3.4vw, 46px)/1.25 var(--sans); color: var(--navy); }
-.seek-s { margin: 10px 0 0; font-size: 18px; max-width: 52ch; }
-.seek-s span { display: block; font-weight: 500; }
-.seek-btn { padding: 20px 28px; font-size: 16.5px; }
+/* Home strip for job seekers: one slim, quiet line under the employer content. */
+.seek { background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 0; }
+.seek-in { display: flex; align-items: center; gap: 16px 28px; }
+.seek-q { flex: none; }
+.seek h2 { margin: 0; display: flex; flex-direction: column; gap: 3px; font: 700 21px/1.3 var(--sans); color: var(--navy); }
+.seek h2 small { font: 500 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.seek-jobs { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.seek-jobs a { display: block; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); color: var(--navy); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color .2s, background .2s; }
+.seek-jobs a:hover { border-color: var(--navy); background: var(--cream); }
+.seek-btn { flex: none; padding: 13px 20px; font-size: 15px; }
 .seek-btn span[lang="ne"] { font-weight: 600; }
-.seek-btn .sep { width: 1px; height: 16px; background: oklch(100% 0 0 / .35); flex: none; }
-@media (max-width: 840px) { .seek-btn { width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px 10px; } .seek-btn > span[lang="ne"], .seek-btn > .seek-ne { flex-basis: 100%; justify-content: center; text-align: center; } .seek-btn .sep { display: none; } }
-.seek-jobs { margin-top: 36px; padding-top: 28px; border-top: 1px solid oklch(30% 0.06 257 / .25); }
-.seek-jobs p { margin: 0 0 14px; font-size: 14.5px; font-weight: 500; }
-.seek-jobs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.seek-jobs a { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 16px; border: 1px solid oklch(30% 0.06 257 / .45); border-radius: 2px; text-decoration: none; color: var(--navy); font-weight: 600; transition: background .2s, color .2s; }
-.seek-jobs a:hover { background: var(--navy); color: var(--cream); }
-.seek-jobs small { font-size: 13px; font-weight: 400; opacity: .8; }
-@media (max-width: 840px) { .seek-jobs ul { display: grid; grid-template-columns: 1fr 1fr; } .seek-jobs a { width: 100%; flex-direction: column; gap: 2px; padding: 12px 14px; } }
-.seek-ne { display: inline-flex; align-items: center; gap: 12px; }
+@media (max-width: 1100px) { .seek-jobs { display: none; } .seek-btn { margin-left: auto; } }
+@media (max-width: 640px) {
+  .seek { padding: 18px 0; }
+  .seek-in { flex-direction: column; align-items: stretch; gap: 12px; }
+  .seek h2 { font-size: 19px; }
+  .seek-btn { margin: 0; justify-content: center; }
+}
