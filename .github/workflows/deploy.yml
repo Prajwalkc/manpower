@@ -33,6 +33,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          NEXT_PUBLIC_JOBS_URL: https://jobs.ipsmanpower.com
+          NEXT_PUBLIC_JOBS_SITE_LIVE: "true"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

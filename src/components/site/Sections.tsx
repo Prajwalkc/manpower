@@ -60,7 +60,8 @@ export function HomeHero() {
         </p>
         <div className="ctas">
           <Link className="btn btn-light" href="#request">Request workers <ArrowIcon /></Link>
-          <a className="btn btn-gold" href={seekerHref()}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
+          <a className="btn btn-gold" target="_blank"
+  rel="noopener noreferrer" href={seekerHref()}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
         </div>
         <p className="hero-wa"><a href={waLink()}><WhatsAppIcon />WhatsApp {CONTACT.whatsappDisplay}</a></p>
         <div className="facts">
@@ -102,11 +103,11 @@ export function SeekersBand() {
             )}
           </div>
           {JOBS_SITE_LIVE ? (
-            <a className="btn btn-navy seek-btn" href={seekerHref()}>
+            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHref()}>
               <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
             </a>
           ) : (
-            <a className="btn btn-navy seek-btn" href={seekerHref()}>
+            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHref()}>
               <span className="seek-ne"><WhatsAppIcon /><span lang="ne">WhatsApp मा सन्देश पठाउनुहोस्</span></span><i aria-hidden="true" className="sep" />Message us
             </a>
           )}
@@ -115,7 +116,7 @@ export function SeekersBand() {
           <p><span lang="ne">तपाईंको काम छान्नुहोस्</span> · Pick your work</p>
           <ul>
             {SEEK_JOBS.map(([code, ne, en]) => (
-              <li key={code}><a href={seekerHref([code, ne, en])}><span lang="ne">{ne}</span><small>{en}</small></a></li>
+              <li key={code}><a target="_blank" rel="noopener noreferrer" href={seekerHref([code, ne, en])}><span lang="ne">{ne}</span><small>{en}</small></a></li>
             ))}
           </ul>
         </div>
