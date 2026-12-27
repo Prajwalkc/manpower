@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, CONTACT, DOWNLOADS, JOBS_SITE_LIVE, LICENCE, seekerHref, waLink } from "@/config/site";
+import { COMPANY, CONTACT, DOWNLOADS, JOBS_SITE_LIVE, LICENCE, seekerHref, seekerHomeHref, waLink } from "@/config/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import RouteMap from "./RouteMap";
 import CountUp from "./CountUp";
@@ -75,19 +75,7 @@ export function HomeHero() {
   );
 }
 
-/** The most requested jobs on the jobs site; each opens the CV maker with question 1 answered. */
-const SEEK_JOBS: [code: string, ne: string, en: string][] = [
-  ["packer", "प्याकर", "Packer"],
-  ["cashier", "क्यासियर", "Cashier"],
-  ["cleaner", "सफाइ", "Cleaner"],
-  ["housekeeper", "हाउसकिपिङ", "Housekeeper"],
-  ["factory_worker", "कारखाना", "Factory worker"],
-  ["chef_cook", "कुक", "Chef / cook"],
-  ["security_guard", "सुरक्षा गार्ड", "Security guard"],
-  ["driver_light", "ड्राइभर", "Driver"],
-];
-
-/** Home page band for job seekers. The CV maker itself lives on the jobs site. */
+/** Registration link for job seekers. */
 export function SeekersBand() {
   return (
     <section className="seek" id="find-work" aria-labelledby="seek-title">
@@ -97,28 +85,20 @@ export function SeekersBand() {
             <p className="kicker">For job seekers</p>
             <h2 id="seek-title" lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</h2>
             {JOBS_SITE_LIVE ? (
-              <p className="seek-s">Make your free CV in a few minutes. <span lang="ne">केही मिनेटमै आफ्नो निःशुल्क CV बनाउनुहोस्।</span></p>
+              <p className="seek-s">Register with IPS Manpower for overseas work. <span lang="ne">वैदेशिक रोजगारीका लागि IPS Manpower मा दर्ता गर्नुहोस्।</span></p>
             ) : (
               <p className="seek-s">Send us a message on WhatsApp and our office will help you. <span lang="ne">हामीलाई WhatsApp मा सन्देश पठाउनुहोस्, हाम्रो कार्यालयले सहयोग गर्नेछ।</span></p>
             )}
           </div>
           {JOBS_SITE_LIVE ? (
-            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHref()}>
-              <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
+            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHomeHref}>
+              <span lang="ne">दर्ता गर्नुहोस्</span><i aria-hidden="true" className="sep" />Register <ArrowIcon />
             </a>
           ) : (
-            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHref()}>
+            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHomeHref}>
               <span className="seek-ne"><WhatsAppIcon /><span lang="ne">WhatsApp मा सन्देश पठाउनुहोस्</span></span><i aria-hidden="true" className="sep" />Message us
             </a>
           )}
-        </div>
-        <div className="seek-jobs">
-          <p><span lang="ne">तपाईंको काम छान्नुहोस्</span> · Pick your work</p>
-          <ul>
-            {SEEK_JOBS.map(([code, ne, en]) => (
-              <li key={code}><a target="_blank" rel="noopener noreferrer" href={seekerHref([code, ne, en])}><span lang="ne">{ne}</span><small>{en}</small></a></li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
