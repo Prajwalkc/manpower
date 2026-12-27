@@ -1175,3 +1175,5 @@ ol.pillars p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(
 @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transform: none; } }
 .wa-bar { border-radius: 10px; overflow: hidden; }
 .wa-bar a:first-child { border-radius: 0; }
+
+.rb-role-entry{display:flex;align-items:center;gap:10px}.rb-role-entry .inp{flex:1;min-width:0}.rb-role-entry .btn{white-space:nowrap}.rb-role-entry .btn:disabled{opacity:.55;cursor:not-allowed}

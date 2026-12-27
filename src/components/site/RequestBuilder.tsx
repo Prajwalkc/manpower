@@ -11,14 +11,17 @@ import { WhatsAppIcon } from "./Icons";
  * there is no form backend to run or secure.
  */
 
-export const SECTORS: Record<string, string[]> = {
-  "Construction & engineering": ["Masons", "Steel fixers", "Shuttering carpenters", "Electricians", "Plumbers", "Welders", "AC technicians", "Helpers"],
-  "Facilities & security": ["Cleaners", "Housekeeping", "Security guards", "Maintenance helpers"],
-  "Hospitality & food": ["Cooks", "Kitchen helpers", "Stewards", "Waiters", "Hotel housekeeping"],
-  "Factory, logistics & transport": ["Production operators", "Packers", "QC checkers", "Forklift operators", "Warehouse staff", "Light drivers", "Heavy drivers"],
-};
-
-const sectorOf = (t: string) => Object.keys(SECTORS).find((k) => SECTORS[k].includes(t)) ?? "";
+const ROLES = [
+  "Mason", "Carpenter", "Steel fixer", "Electrician", "Plumber", "Welder", "Painter",
+  " HVAC technician".trim(), "Construction helper", "Civil engineer", "Site supervisor",
+  "Cleaner", "Housekeeper", "Security guard", "Maintenance technician",
+  "Chef", "Cook", "Kitchen helper", "Waiter", "Barista", "Hotel receptionist",
+  "Factory worker", "Production operator", "Packer", "Quality inspector", "Warehouse worker",
+  "Forklift operator", "Light vehicle driver", "Heavy vehicle driver", "Delivery driver",
+  "Farm worker", "Agricultural technician", "Nurse", "Caregiver", "Medical laboratory technician",
+  "Retail associate", "Cashier", "Sales representative", "Accountant", "Administrative assistant",
+  "HR officer", "Software developer", "IT support specialist", "Mechanical technician",
+];
 
 /** The next twelve months, starting next month. */
 const nextMonths = () => {
@@ -37,15 +40,16 @@ export default function RequestBuilder() {
   const [country, setCountry] = useState("");
   const [destinationCountry, setDestinationCountry] = useState("");
   const [start, setStart] = useState("");
-  const [company, setCompany] = useState("");
+  const [role, setRole] = useState("");
 
-  const toggle = (t: string) =>
-    setQty((q) => {
-      const n = { ...q };
-      if (t in n) delete n[t];
-      else n[t] = 1;
-      return n;
-    });
+  const addRole = () => {
+    const name = role.trim().replace(/\s+/g, " ").slice(0, 100);
+    if (!name) return;
+    if (!Object.keys(qty).some((item) => item.toLowerCase() === name.toLowerCase())) {
+      setQty((q) => ({ ...q, [name]: 1 }));
+    }
+    setRole("");
+  };
   const set = (t: string, v: number) => setQty((q) => ({ ...q, [t]: Math.max(1, Math.min(999, v || 1)) }));
   const remove = (t: string) => setQty((q) => { const n = { ...q }; delete n[t]; return n; });
 
@@ -63,7 +67,6 @@ export default function RequestBuilder() {
     `Region: ${country || "-"}`,
     `Country: ${destination || "-"}`,
     `Start: ${start || "-"}`,
-    `Company: ${company.trim() || "-"}`,
     "",
     "Please advise next steps.",
   ].join("\n");
@@ -74,20 +77,14 @@ export default function RequestBuilder() {
     <div className="rb">
       <form className="rb-form" onSubmit={(e) => e.preventDefault()}>
         <fieldset className="fld">
-          <legend className="fl"><span className="sn">1</span><span className="st">Choose trades<small>Tap all that apply</small></span><em>{sel.length ? `${sel.length} selected` : ""}</em></legend>
-          {Object.entries(SECTORS).map(([k, list]) => (
-            <div className="grp" key={k}>
-              <h4>{k}</h4>
-              <div className="chips">
-                {list.map((t) => (
-                  <button key={t} type="button" className="chip" aria-pressed={t in qty} onClick={() => toggle(t)}>
-                    <span className="ic" aria-hidden="true">{t in qty ? "✓" : "+"}</span>
-                    {t}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
+          <legend className="fl"><span className="sn">1</span><span className="st">Add worker roles<small>Choose a role or type your own</small></span><em>{sel.length ? `${sel.length} selected` : ""}</em></legend>
+          <div className="rb-role-entry">
+            <input className="inp" id="rb-role" aria-label="Worker role" list="rb-role-options" value={role} maxLength={100}
+              placeholder="Search or enter a job title" onChange={(e) => setRole(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRole(); } }} />
+            <datalist id="rb-role-options">{ROLES.map((item) => <option key={item} value={item} />)}</datalist>
+            <button className="btn btn-ghost" type="button" disabled={!role.trim()} onClick={addRole}>Add role</button>
+          </div>
         </fieldset>
 
         <fieldset className="fld">
@@ -96,7 +93,7 @@ export default function RequestBuilder() {
             {sel.length ? (
               sel.map(([t, n]) => (
                 <div className="qty-row" key={t}>
-                  <span><b>{t}</b><small>{sectorOf(t)}</small></span>
+                  <span><b>{t}</b></span>
                   <span className="step">
                     <button type="button" aria-label={`Fewer ${t}`} onClick={() => set(t, n - 1)}>−</button>
                     <input inputMode="numeric" aria-label={`Number of ${t}`} value={n} onChange={(e) => set(t, parseInt(e.target.value.replace(/\D/g, ""), 10))} />
@@ -106,22 +103,18 @@ export default function RequestBuilder() {
                 </div>
               ))
             ) : (
-              <p className="qty-empty">Tap a trade above to add it here.</p>
+              <p className="qty-empty">Add a role above to set the worker count.</p>
             )}
           </div>
           <div className="qty-total"><span>Total workers</span><b>{total}</b></div>
         </fieldset>
 
         <fieldset className="fld">
-          <legend className="fl"><span className="sn">3</span><span className="st">Destination region<small>Tap one</small></span></legend>
-          <div className="chips">
-            {REGIONS.map((c) => (
-              <button key={c.slug} type="button" className="chip chip-radio" aria-pressed={country === c.name} onClick={() => setCountry(c.name)}>
-                <span className="ic" aria-hidden="true" />
-                {c.name}
-              </button>
-            ))}
-          </div>
+          <legend className="fl"><span className="sn">3</span><span className="st">Destination region<small>Select a region</small></span></legend>
+          <select className="inp" aria-label="Destination region" value={country} onChange={(e) => setCountry(e.target.value)}>
+            <option value="">Select a region</option>
+            {REGIONS.map((region) => <option key={region.slug} value={region.name}>{region.name}</option>)}
+          </select>
           {country && (
             <div className="fld">
               <label htmlFor="rb-destination">Destination country or territory</label>
@@ -130,18 +123,12 @@ export default function RequestBuilder() {
           )}
         </fieldset>
 
-        <div className="row2">
-          <div className="fld">
-            <label className="fl" htmlFor="rb-start"><span className="sn">4</span><span className="st">Start month<small>Optional</small></span></label>
-            <select className="inp" id="rb-start" value={start} onChange={(e) => setStart(e.target.value)}>
-              <option value="">Flexible</option>
-              {months.map((m) => <option key={m}>{m}</option>)}
-            </select>
-          </div>
-          <div className="fld">
-            <label className="fl" htmlFor="rb-co"><span className="sn">5</span><span className="st">Company name<small>Optional</small></span></label>
-            <input className="inp" id="rb-co" placeholder="Company name" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} />
-          </div>
+        <div className="fld">
+          <label className="fl" htmlFor="rb-start"><span className="sn">4</span><span className="st">Start month<small>Optional</small></span></label>
+          <select className="inp" id="rb-start" value={start} onChange={(e) => setStart(e.target.value)}>
+            <option value="">Flexible</option>
+            {months.map((m) => <option key={m}>{m}</option>)}
+          </select>
         </div>
       </form>
 
@@ -151,13 +138,12 @@ export default function RequestBuilder() {
           <h3>
             {sel.length
               ? `${sel.map(([t, n]) => `${n} ${t.toLowerCase()}`).join(", ")}${destination ? ` → ${destination}` : ""}`
-              : "Choose trades to begin"}
+              : "Add a role to begin"}
           </h3>
           <dl>
             <div><dt>Region</dt><dd>{country || "–"}</dd></div>
             <div><dt>Destination</dt><dd>{destination || "–"}</dd></div>
             <div><dt>Start</dt><dd>{start || "Flexible"}</dd></div>
-            <div><dt>Company</dt><dd>{company.trim() || "Not added"}</dd></div>
           </dl>
           <a className="btn btn-green" href={ready ? waLink(msg) : undefined} aria-disabled={!ready}>
             <WhatsAppIcon />Send on WhatsApp
@@ -166,7 +152,7 @@ export default function RequestBuilder() {
           <p className="hint">
             {ready
               ? "Opens WhatsApp or your email app with the request written for you. Nothing is sent until you press send there."
-              : "Choose a trade and enter the destination to send."}{" "}
+              : "Add a role and enter the destination to send."}{" "}
             Then email us your demand letter and documents.
           </p>
         </div>
