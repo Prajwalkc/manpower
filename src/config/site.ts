@@ -7,8 +7,8 @@
  */
 export const CONTACT = {
   /** Digits only, country code first, for https://wa.me/<number>. */
-  whatsapp: "9779702037055",
-  whatsappDisplay: "+977 970 203 7055",
+  whatsapp: "9779826135109",
+  whatsappDisplay: "+977 982 613 5109",
   email: "info@ipsmanpower.com",
   /** E.164, for tel: links. */
   phone: "+9779849300184",

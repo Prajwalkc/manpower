@@ -41,14 +41,16 @@ export default function RequestBuilder() {
   const [destinationCountry, setDestinationCountry] = useState("");
   const [start, setStart] = useState("");
   const [role, setRole] = useState("");
+  const [count, setCount] = useState("1");
 
   const addRole = () => {
     const name = role.trim().replace(/\s+/g, " ").slice(0, 100);
     if (!name) return;
     if (!Object.keys(qty).some((item) => item.toLowerCase() === name.toLowerCase())) {
-      setQty((q) => ({ ...q, [name]: 1 }));
+      setQty((q) => ({ ...q, [name]: Math.max(1, Math.min(999, Number(count) || 1)) }));
     }
     setRole("");
+    setCount("1");
   };
   const set = (t: string, v: number) => setQty((q) => ({ ...q, [t]: Math.max(1, Math.min(999, v || 1)) }));
   const remove = (t: string) => setQty((q) => { const n = { ...q }; delete n[t]; return n; });
@@ -77,18 +79,24 @@ export default function RequestBuilder() {
     <div className="rb">
       <form className="rb-form" onSubmit={(e) => e.preventDefault()}>
         <fieldset className="fld">
-          <legend className="fl"><span className="sn">1</span><span className="st">Add worker roles<small>Choose a role or type your own</small></span><em>{sel.length ? `${sel.length} selected` : ""}</em></legend>
+          <legend className="fl"><span className="sn">1</span><span className="st">Worker requirements<small>Enter a role and the number of workers needed</small></span></legend>
           <div className="rb-role-entry">
-            <input className="inp" id="rb-role" aria-label="Worker role" list="rb-role-options" value={role} maxLength={100}
-              placeholder="Search or enter a job title" onChange={(e) => setRole(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRole(); } }} />
-            <datalist id="rb-role-options">{ROLES.map((item) => <option key={item} value={item} />)}</datalist>
+            <div className="fld">
+              <label htmlFor="rb-role">Job title</label>
+              <input className="inp" id="rb-role" list="rb-role-options" value={role} maxLength={100}
+                placeholder="Search or enter a role" onChange={(e) => setRole(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRole(); } }} />
+              <datalist id="rb-role-options">{ROLES.map((item) => <option key={item} value={item} />)}</datalist>
+            </div>
+            <div className="fld">
+              <label htmlFor="rb-count">Workers</label>
+              <input className="inp" id="rb-count" type="number" min={1} max={999} value={count}
+                onChange={(e) => setCount(e.target.value.replace(/\D/g, "").slice(0, 3))}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRole(); } }} />
+            </div>
             <button className="btn btn-ghost" type="button" disabled={!role.trim()} onClick={addRole}>Add role</button>
           </div>
-        </fieldset>
-
-        <fieldset className="fld">
-          <legend className="fl"><span className="sn">2</span><span className="st">How many workers<small>Use − and + or type a number</small></span></legend>
+          <div className="rb-added-label">Added roles</div>
           <div className="qty">
             {sel.length ? (
               sel.map(([t, n]) => (
@@ -103,14 +111,14 @@ export default function RequestBuilder() {
                 </div>
               ))
             ) : (
-              <p className="qty-empty">Add a role above to set the worker count.</p>
+              <p className="qty-empty">Your added roles will appear here.</p>
             )}
           </div>
           <div className="qty-total"><span>Total workers</span><b>{total}</b></div>
         </fieldset>
 
         <fieldset className="fld">
-          <legend className="fl"><span className="sn">3</span><span className="st">Destination region<small>Select a region</small></span></legend>
+          <legend className="fl"><span className="sn">2</span><span className="st">Destination region<small>Select a region</small></span></legend>
           <select className="inp" aria-label="Destination region" value={country} onChange={(e) => setCountry(e.target.value)}>
             <option value="">Select a region</option>
             {REGIONS.map((region) => <option key={region.slug} value={region.name}>{region.name}</option>)}
@@ -124,7 +132,7 @@ export default function RequestBuilder() {
         </fieldset>
 
         <div className="fld">
-          <label className="fl" htmlFor="rb-start"><span className="sn">4</span><span className="st">Start month<small>Optional</small></span></label>
+          <label className="fl" htmlFor="rb-start"><span className="sn">3</span><span className="st">Start month<small>Optional</small></span></label>
           <select className="inp" id="rb-start" value={start} onChange={(e) => setStart(e.target.value)}>
             <option value="">Flexible</option>
             {months.map((m) => <option key={m}>{m}</option>)}
