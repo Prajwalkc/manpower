@@ -1186,3 +1186,33 @@ ol.pillars p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(
   .rb-role-entry { grid-template-columns: minmax(0, 1fr) 80px; }
   .rb-role-entry .btn { grid-column: 1 / -1; }
 }
+
+/* Worker entry and office contact */
+.worker-services { background: var(--paper-2); padding: clamp(64px, 7vw, 108px) 0; scroll-margin-top: 64px; }
+.worker-services-head { max-width: 720px; margin-bottom: 34px; }
+.worker-services-head h2 { margin: 16px 0 10px; }
+.worker-services-head > p:last-child { color: var(--ink-2); font-size: 18px; }
+.worker-services-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); gap: 22px; align-items: start; }
+.worker-start, .worker-contact { background: white; border: 1px solid var(--rule); padding: clamp(22px, 3vw, 40px); }
+.worker-switch { display: flex; gap: 4px; background: var(--paper-2); padding: 4px; border-radius: 6px; margin-bottom: 25px; }
+.worker-switch button { flex: 1; border: 0; background: transparent; color: var(--ink-2); padding: 10px 8px; cursor: pointer; font-size: 15px; font-weight: 600; border-radius: 4px; }
+.worker-switch button[aria-pressed="true"] { background: white; color: var(--navy); box-shadow: 0 1px 4px #0e2f5a20; }
+.worker-form, .worker-contact { display: flex; flex-direction: column; gap: 18px; }
+.worker-form h3, .worker-contact h3 { font: 400 clamp(26px, 2.5vw, 36px)/1.2 var(--serif); color: var(--navy); }
+.worker-form p, .worker-contact p:not(.kicker) { color: var(--ink-2); margin: 5px 0 0; }
+.worker-field { display: flex; flex-direction: column; gap: 7px; }
+.worker-field label, .worker-cv-choice legend { font-size: 15px; font-weight: 600; color: var(--navy); }
+.worker-field select { width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 4px; background: white; color: var(--ink); }
+.worker-cv-choice { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.worker-cv-choice legend { margin-bottom: 8px; }
+.worker-cv-choice label { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.worker-cv-choice input { accent-color: var(--navy); width: 18px; height: 18px; }
+.worker-go { align-self: flex-start; }
+.worker-form small, .worker-field small { color: var(--ink-2); font-size: 14px; }
+.worker-email, .worker-phone { color: var(--navy); font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .worker-services-grid { grid-template-columns: 1fr; }
+  .worker-go { align-self: stretch; justify-content: center; }
+}
+.worker-services-head .worker-ne { color: var(--ink-2); font-size: 16px; margin-top: 4px; }
+.worker-switch button small { display: block; font-size: 12px; font-weight: 400; }

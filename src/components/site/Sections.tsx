@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { REGIONS, regionHref } from "@/config/regions";
-import { COMPANY, CONTACT, DOWNLOADS, JOBS_SITE_LIVE, LICENCE, seekerHref, seekerHomeHref, waLink } from "@/config/site";
+import { COMPANY, CONTACT, DOWNLOADS, JOBS_SITE_LIVE, LICENCE, seekerHomeHref, waLink } from "@/config/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import RouteMap from "./RouteMap";
 import CountUp from "./CountUp";
@@ -62,8 +62,7 @@ export function HomeHero() {
         </p>
         <div className="ctas">
           <Link className="btn btn-light" href="#request">Request workers <ArrowIcon /></Link>
-          <a className="btn btn-gold" target="_blank"
-  rel="noopener noreferrer" href={seekerHref()}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
+          <Link className="btn btn-gold" href="/#worker-services"><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</Link>
         </div>
         <p className="hero-wa"><a href={waLink()}><WhatsAppIcon />WhatsApp {CONTACT.whatsappDisplay}</a></p>
         <div className="facts">
