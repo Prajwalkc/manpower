@@ -61,10 +61,8 @@ export const waLink = (text?: string) =>
  * strip all open this address. Change it here only.
  */
 export const JOBS_URL = process.env.NEXT_PUBLIC_JOBS_URL || "https://jobs.ipsmanpower.com";
-/** Opens the jobs site straight on question 1 of the free CV maker. */
-export const JOBS_CV_URL = `${JOBS_URL}/register/work?from=website`;
-/** Same, with question 1 already answered. Codes come from the jobs site; unknown ones are ignored there. */
-export const jobsCvUrl = (job?: string) => (job ? `${JOBS_CV_URL}&job=${encodeURIComponent(job)}` : JOBS_CV_URL);
+/** Opens the candidate portal registration page. */
+export const JOBS_REGISTER_URL = JOBS_URL;
 
 /**
  * THE SWITCH. false: every job-seeker link opens WhatsApp with a ready message.
@@ -80,7 +78,7 @@ const SEEK_WA = "नमस्ते, म विदेशमा काम खो�
 /** Where a job seeker goes. job = [code, Nepali name, English name] from the picker. */
 export const seekerHref = (job?: readonly [string, string, string]) =>
   JOBS_SITE_LIVE
-    ? jobsCvUrl(job?.[0])
+    ? JOBS_REGISTER_URL
     : waLink(job ? `${SEEK_WA}\nकाम / Job: ${job[1]} / ${job[2]}` : SEEK_WA);
 
 /** Menu link and phone strip: the jobs site's home page, or WhatsApp. */
