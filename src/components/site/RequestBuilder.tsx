@@ -13,7 +13,7 @@ import { WhatsAppIcon } from "./Icons";
 
 const ROLES = [
   "Mason", "Carpenter", "Steel fixer", "Electrician", "Plumber", "Welder", "Painter",
-  " HVAC technician".trim(), "Construction helper", "Civil engineer", "Site supervisor",
+  "HVAC technician", "Construction helper", "Civil engineer", "Site supervisor",
   "Cleaner", "Housekeeper", "Security guard", "Maintenance technician",
   "Chef", "Cook", "Kitchen helper", "Waiter", "Barista", "Hotel receptionist",
   "Factory worker", "Production operator", "Packer", "Quality inspector", "Warehouse worker",
@@ -41,15 +41,18 @@ export default function RequestBuilder() {
   const [destinationCountry, setDestinationCountry] = useState("");
   const [start, setStart] = useState("");
   const [role, setRole] = useState("");
+  const [customRole, setCustomRole] = useState("");
   const [count, setCount] = useState("1");
 
+  const roleName = role === "other" ? customRole : role;
   const addRole = () => {
-    const name = role.trim().replace(/\s+/g, " ").slice(0, 100);
+    const name = roleName.trim().replace(/\s+/g, " ").slice(0, 100);
     if (!name) return;
     if (!Object.keys(qty).some((item) => item.toLowerCase() === name.toLowerCase())) {
       setQty((q) => ({ ...q, [name]: Math.max(1, Math.min(999, Number(count) || 1)) }));
     }
     setRole("");
+    setCustomRole("");
     setCount("1");
   };
   const set = (t: string, v: number) => setQty((q) => ({ ...q, [t]: Math.max(1, Math.min(999, v || 1)) }));
@@ -79,14 +82,23 @@ export default function RequestBuilder() {
     <div className="rb">
       <form className="rb-form" onSubmit={(e) => e.preventDefault()}>
         <fieldset className="fld">
-          <legend className="fl"><span className="sn">1</span><span className="st">Worker requirements<small>Enter a role and the number of workers needed</small></span></legend>
+          <legend className="fl"><span className="sn">1</span><span className="st">Worker requirements<small>Select a role and the number of workers needed</small></span></legend>
           <div className="rb-role-entry">
             <div className="fld">
               <label htmlFor="rb-role">Job title</label>
-              <input className="inp" id="rb-role" list="rb-role-options" value={role} maxLength={100}
-                placeholder="Search or enter a role" onChange={(e) => setRole(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRole(); } }} />
-              <datalist id="rb-role-options">{ROLES.map((item) => <option key={item} value={item} />)}</datalist>
+              <select className="inp" id="rb-role" value={role} onChange={(e) => setRole(e.target.value)}>
+                <option value="">Select a job title</option>
+                {ROLES.map((item) => <option key={item} value={item}>{item}</option>)}
+                <option value="other">Other</option>
+              </select>
+              {role === "other" && (
+                <div className="fld">
+                  <label htmlFor="rb-custom-role">Enter job title</label>
+                  <input className="inp" id="rb-custom-role" value={customRole} maxLength={100}
+                    placeholder="Type your own job title" onChange={(e) => setCustomRole(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRole(); } }} />
+                </div>
+              )}
             </div>
             <div className="fld">
               <label htmlFor="rb-count">Workers</label>
@@ -94,7 +106,7 @@ export default function RequestBuilder() {
                 onChange={(e) => setCount(e.target.value.replace(/\D/g, "").slice(0, 3))}
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addRole(); } }} />
             </div>
-            <button className="btn btn-ghost" type="button" disabled={!role.trim()} onClick={addRole}>Add role</button>
+            <button className="btn btn-ghost" type="button" disabled={!roleName.trim()} onClick={addRole}>Add role</button>
           </div>
           <div className="rb-added-label">Added roles</div>
           <div className="qty">
