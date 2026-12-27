@@ -55,7 +55,7 @@ export default function SiteHeader() {
     <header className={`hdr${solid ? " solid" : ""}${open ? " open" : ""}`}>
       <a className="skip" href="#main">Skip to content</a>
       {STRIP_PAGES.includes(pathname) && (
-        <a className="seek-strip" href={seekerHomeHref}>
+        <a target="_blank" rel="noopener noreferrer" className="seek-strip" href={seekerHomeHref}>
           <span className="ss-q"><span lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</span><small>For job seekers</small></span>
           <span className="ss-go" lang="ne">यहाँ थिच्नुहोस् →</span>
         </a>
