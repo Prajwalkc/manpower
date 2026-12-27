@@ -19,7 +19,7 @@ export const SECTORS: Record<string, string[]> = {
 
 const COUNTRIES: { name: string; note?: string }[] = [
   { name: "UAE" }, { name: "Saudi Arabia" }, { name: "Qatar" }, { name: "Kuwait" },
-  { name: "Oman" }, { name: "Bahrain" }, { name: "Japan (SSW)" },
+  { name: "Oman" }, { name: "Bahrain" }, { name: "Japan (SSW)" }, { name: "Europe" },
   { name: "Malaysia", note: "intake paused" },
 ];
 
@@ -40,6 +40,7 @@ export default function RequestBuilder() {
   useEffect(() => setMonths(nextMonths()), []);
   const [qty, setQty] = useState<Record<string, number>>({});
   const [country, setCountry] = useState("");
+  const [europeCountry, setEuropeCountry] = useState("");
   const [start, setStart] = useState("");
   const [company, setCompany] = useState("");
 
@@ -55,7 +56,8 @@ export default function RequestBuilder() {
 
   const sel = Object.entries(qty);
   const total = sel.reduce((a, [, n]) => a + n, 0);
-  const ready = sel.length > 0 && country !== "";
+  const destination = country === "Europe" ? europeCountry.trim() : country;
+  const ready = sel.length > 0 && destination !== "";
 
   const msg = [
     "Hello IPS Manpower,",
@@ -63,13 +65,13 @@ export default function RequestBuilder() {
     "We would like to request workers:",
     ...sel.map(([t, n]) => `- ${t}: ${n}`),
     `Total: ${total}`,
-    `Country: ${country || "-"}`,
+    `Country: ${destination || "-"}`,
     `Start: ${start || "-"}`,
     `Company: ${company.trim() || "-"}`,
     "",
     "Please advise next steps.",
   ].join("\n");
-  const subject = `Worker request: ${total} workers${country ? ` for ${country}` : ""}`;
+  const subject = `Worker request: ${total} workers${destination ? ` for ${destination}` : ""}`;
   const mail = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
 
   return (
@@ -125,6 +127,12 @@ export default function RequestBuilder() {
               </button>
             ))}
           </div>
+          {country === "Europe" && (
+            <div className="fld">
+              <label htmlFor="rb-europe">European destination country</label>
+              <input className="inp" id="rb-europe" value={europeCountry} onChange={(e) => setEuropeCountry(e.target.value)} placeholder="Enter country" />
+            </div>
+          )}
         </fieldset>
 
         <div className="row2">
@@ -147,11 +155,11 @@ export default function RequestBuilder() {
           <div className="fl"><span>Your request</span><b>{total} worker{total === 1 ? "" : "s"}</b></div>
           <h3>
             {sel.length
-              ? `${sel.map(([t, n]) => `${n} ${t.toLowerCase()}`).join(", ")}${country ? ` → ${country}` : ""}`
+              ? `${sel.map(([t, n]) => `${n} ${t.toLowerCase()}`).join(", ")}${destination ? ` → ${destination}` : ""}`
               : "Choose trades to begin"}
           </h3>
           <dl>
-            <div><dt>Country</dt><dd>{country || "–"}</dd></div>
+            <div><dt>Country</dt><dd>{destination || "–"}</dd></div>
             <div><dt>Start</dt><dd>{start || "Flexible"}</dd></div>
             <div><dt>Company</dt><dd>{company.trim() || "Not added"}</dd></div>
           </dl>

@@ -16,11 +16,11 @@ const albert = Albert_Sans({ weight: ["300", "400", "500", "600"], subsets: ["la
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ipsmanpower.com"),
   title: {
-    default: "IPS Manpower · Licensed manpower agency in Nepal for Gulf employers",
+    default: "IPS Manpower · Licensed manpower agency in Nepal for Gulf, Japan and European employers",
     template: "%s · IPS Manpower",
   },
   description:
-    "Government of Nepal licensed agency (licence 424/060/061) supplying trade-tested Nepali construction, facilities, hospitality and logistics workers to employers in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan. We reply within 24 hours.",
+    "Government of Nepal licensed agency (licence 424/060/061) supplying trade-tested Nepali construction, facilities, hospitality and logistics workers to employers in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan, with European employer enquiries welcome. We reply within 24 hours.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   ...share(
-    "IPS Manpower · Licensed Nepali recruitment for Gulf employers",
-    "Government of Nepal licensed agency (licence 424/060/061) supplying trade-tested Nepali construction, facilities, hospitality and logistics workers to employers in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan. We reply within 24 hours.",
+    "IPS Manpower · Licensed Nepali recruitment for Gulf, Japan and European employers",
+    "Government of Nepal licensed agency (licence 424/060/061) supplying trade-tested Nepali construction, facilities, hospitality and logistics workers to employers in the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan, with European employer enquiries welcome. We reply within 24 hours.",
   ),
 };
 
@@ -51,10 +51,10 @@ const orgJsonLd = {
   address: { "@type": "PostalAddress", streetAddress: "Kalanki 13", addressLocality: "Kathmandu", addressCountry: "NP" },
   founder: { "@type": "Person", name: COMPANY.founder },
   identifier: `DoFE licence ${LICENCE.number}`,
-  description: "Government of Nepal licensed manpower agency supplying trade-tested Nepali workers to employers in the GCC and Japan.",
+  description: "Government of Nepal licensed manpower agency supplying trade-tested Nepali workers to employers in the GCC and Japan, and supporting European employer enquiries.",
   logo: "https://www.ipsmanpower.com/icon-512.png",
   image: "https://www.ipsmanpower.com/office-front.jpg",
-  areaServed: ["United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain", "Japan"].map((name) => ({ "@type": "Country", name })),
+  areaServed: [...["United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain", "Japan"].map((name) => ({ "@type": "Country", name })), { "@type": "Place", name: "Europe" }],
   knowsAbout: ["Recruitment from Nepal", "Foreign employment", "Construction workers", "Facilities management staff", "Hospitality staff", "Logistics workers"],
   hasCredential: {
     "@type": "EducationalOccupationalCredential",

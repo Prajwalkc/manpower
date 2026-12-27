@@ -16,6 +16,7 @@ export const MARKETS: { name: string; native?: string; lang?: string; note?: str
   { name: "Oman", native: "عُمان", lang: "ar", slug: "oman" },
   { name: "Bahrain", native: "البحرين", lang: "ar", slug: "bahrain" },
   { name: "Japan", native: "日本", lang: "ja", note: "Specified Skilled Worker", slug: "japan" },
+  { name: "Europe", note: "Employer enquiries", slug: "europe" },
   { name: "Malaysia", note: "Intake paused" },
 ];
 
@@ -53,10 +54,10 @@ export function HomeHero() {
       <div className="art"><RouteMap /></div>
       <div className="wrap">
         <p className="kicker"><span>Licensed recruitment<span className="dsk"> · Government of Nepal</span></span></p>
-        <h1 id="hero-title">Nepal’s workforce, recruited with <i>integrity</i> for the Gulf.</h1>
+        <h1 id="hero-title">Nepal’s workforce, recruited with <i>integrity</i> worldwide.</h1>
         <p className="lede">
           IPS Manpower supplies trade-tested construction, facilities, hospitality and logistics workers to
-          employers across the GCC.
+          employers in the Gulf and Japan, and support enquiries from Europe.
         </p>
         <div className="ctas">
           <Link className="btn btn-light" href="#request">Request workers <ArrowIcon /></Link>
@@ -188,10 +189,10 @@ export function Scope() {
             <p className="kicker">Scope</p>
             <h2 id="scope-title">Where we place, and whom.</h2>
           </div>
-          <p className="s-lede">Six GCC markets and Japan, across four sectors of trade-tested workers.</p>
+          <p className="s-lede">Explore the Gulf, Japan and European recruitment enquiries across four sectors.</p>
         </div>
 
-        <p className="h-lab" data-rv>Markets · GCC and Japan</p>
+        <p className="h-lab" data-rv>Markets · Gulf, Japan and Europe</p>
         <ul className="mk-row" data-rv>
           {MARKETS.map((m) => (
             <li key={m.name} className={m.note?.includes("paused") ? "paused" : undefined}>

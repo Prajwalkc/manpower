@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1),
     page("/employers/", 0.9),
     page("/hire-nepali-workers/", 0.9),
+    page("/hire-nepali-workers/europe/", 0.8),
     ...COUNTRIES.map((c) => page(`/hire-nepali-workers/${c.slug}/`, 0.8)),
     page("/demand/", 0.8, "weekly"),
     page("/about/", 0.7),

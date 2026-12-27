@@ -6,8 +6,8 @@ import { Commitment, ContactBlock, PageHero, Scope, Trust } from "@/components/s
 import { ArrowIcon } from "@/components/site/Icons";
 import { COUNTRIES } from "@/config/countries";
 
-const title = "Hire Nepali workers for the Gulf and Japan · Manpower agency in Nepal";
-const description = `Hire trade-tested Nepali workers for the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan through a Government of Nepal licensed manpower agency (licence ${LICENCE.number}).`;
+const title = "Hire Nepali workers for the Gulf, Japan and Europe · Manpower agency in Nepal";
+const description = `Hire trade-tested Nepali workers for the UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan, with enquiries from Europe, through a Government of Nepal licensed manpower agency (licence ${LICENCE.number}).`;
 
 export const metadata: Metadata = {
   title: { absolute: `${title} · IPS Manpower` },
@@ -28,6 +28,7 @@ export default function Page() {
             {COUNTRIES.map((c, i) => (
               <Link key={c.slug} href={`/hire-nepali-workers/${c.slug}/`}><span>{String(i + 1).padStart(2, "0")}</span>{c.short}</Link>
             ))}
+            <Link href="/hire-nepali-workers/europe/"><span>{String(COUNTRIES.length + 1).padStart(2, "0")}</span>Europe</Link>
           </nav>
         }
       >

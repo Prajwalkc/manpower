@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { LICENCE } from "@/config/site";
 
 /**
- * Schematic route map: Nepal to the six GCC markets and Japan.
+ * Schematic route map: Nepal to the Gulf, Japan and Europe.
  *
  * Not drawn to geography. The Gulf capitals sit within a few hundred
  * kilometres of each other, so on a true map their labels collide; a fan of
@@ -21,7 +21,7 @@ const R = 560;
 /** Top to bottom on screen. */
 const MARKETS = ["Kuwait", "Bahrain", "Saudi Arabia", "Qatar", "UAE", "Oman"];
 /** Order the spotlight visits them in. */
-const ORDER = ["UAE", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain", "Japan"];
+const ORDER = ["UAE", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain", "Japan", "Europe"];
 
 type Route = { name: string; d: string; x: number; y: number; lx: number; ly: number; anchor: "end" };
 
@@ -35,7 +35,9 @@ const ROUTES: Route[] = MARKETS.map((name, k) => {
 });
 const JAPAN = { name: "Japan", d: `M${K.x} ${K.y} Q${K.x + 60} ${K.y - 170} 1000 140`, x: 1000, y: 140 };
 
-const ALL = [...ROUTES, JAPAN];
+const EUROPE = { name: "Europe", d: `M${K.x} ${K.y} Q660 125 535 65`, x: 535, y: 65 };
+
+const ALL = [...ROUTES, JAPAN, EUROPE];
 const indexOf = (name: string) => ALL.findIndex((r) => r.name === name);
 const PLANE =
   "M-9 -1.2 L3 -1.2 L9 0 L3 1.2 L-9 1.2 Z M-2 -1 L2 -1 L-1 -7 L-4 -7 Z M-2 1 L2 1 L-1 7 L-4 7 Z M-9 -1 L-7 -1 L-9 -4 L-10.5 -4 Z M-9 1 L-7 1 L-9 4 L-10.5 4 Z";
@@ -100,7 +102,7 @@ export default function RouteMap() {
       className={`routes${intro ? " intro" : ""}`}
       viewBox="-60 0 1080 640"
       role="img"
-      aria-label="Routes from Nepal to the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Japan"
+      aria-label="Routes from Nepal to the United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Japan and Europe"
     >
       <mask id="route-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="1080" height="640">
         {ALL.map((r, i) => (
@@ -123,6 +125,10 @@ export default function RouteMap() {
       <circle className={`city${on(6)}`} cx={JAPAN.x} cy={JAPAN.y} r={6} style={{ animationDelay: "2.5s" }} />
       <text className={on(6).trim()} x={1000} y={112} textAnchor="end" style={{ animationDelay: "2.6s" }}>
         Japan · SSW
+      </text>
+      <circle className={`city${on(7)}`} cx={EUROPE.x} cy={EUROPE.y} r={6} style={{ animationDelay: "2.7s" }} />
+      <text className={on(7).trim()} x={EUROPE.x} y={EUROPE.y - 20} textAnchor="middle" style={{ animationDelay: "2.8s" }}>
+        Europe
       </text>
       <g ref={plane} className="plane" opacity={0}>
         <g className="pl-in"><path d={PLANE} /></g>
