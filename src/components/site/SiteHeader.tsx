@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { COMPANY, DOWNLOADS, seekerHomeHref, waLink } from "@/config/site";
+import { COMPANY, CV_GENERATOR_URL, DOWNLOADS, EMPLOYER_URL, seekerHomeHref, waLink } from "@/config/site";
 import { WhatsAppIcon } from "./Icons";
 
 /** Job seekers' link: the jobs portal, or WhatsApp until it is online (see JOBS_SITE_LIVE). */
@@ -71,6 +71,7 @@ export default function SiteHeader() {
         </Link>
         <nav className="nav" aria-label="Main">
           <a href={seekerHomeHref} lang="ne" title="Find work: for job seekers">{SEEK.label}</a>
+          <a href={CV_GENERATOR_URL} target="_blank" rel="noopener noreferrer" title="Generate a free PDF CV">Free CV</a>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} aria-current={current(n.href)}>
               {n.label}
@@ -81,7 +82,7 @@ export default function SiteHeader() {
           <a className="ar" href={DOWNLOADS.profileAr.href} lang="ar" dir="rtl" title="Company profile in Arabic (PDF)">
             العربية
           </a>
-          <Link className="hdr-cta" href="/#request">Request workers</Link>
+          <a className="hdr-cta" href={EMPLOYER_URL} target="_blank" rel="noopener noreferrer">Request workers</a>
           <button
             className="menu"
             type="button"
@@ -95,8 +96,9 @@ export default function SiteHeader() {
         </div>
       </div>
       <div className="drawer" id="drawer" hidden={!open}>
-        <Link href="/#request" onClick={() => setOpen(false)}>Request workers</Link>
+        <a href={EMPLOYER_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Request workers</a>
         <a className="dr-seek" href={seekerHomeHref}><span lang="ne">{SEEK.full}</span><small>{SEEK.en}</small></a>
+        <a href={CV_GENERATOR_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Generate free CV</a>
         {NAV.map((n) => (
           <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
             {n.label}

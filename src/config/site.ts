@@ -7,8 +7,8 @@
  */
 export const CONTACT = {
   /** Digits only, country code first, for https://wa.me/<number>. */
-  whatsapp: "9779702037055",
-  whatsappDisplay: "+977 970 203 7055",
+  whatsapp: "9779826135109",
+  whatsappDisplay: "+977 982 613 5109",
   email: "info@ipsmanpower.com",
   /** E.164, for tel: links. */
   phone: "+9779849300184",
@@ -61,10 +61,15 @@ export const waLink = (text?: string) =>
  * strip all open this address. Change it here only.
  */
 export const JOBS_URL = process.env.NEXT_PUBLIC_JOBS_URL || "https://jobs.ipsmanpower.com";
-/** Opens the jobs site straight on question 1 of the free CV maker. */
-export const JOBS_CV_URL = `${JOBS_URL}/register/work?from=website`;
-/** Same, with question 1 already answered. Codes come from the jobs site; unknown ones are ignored there. */
-export const jobsCvUrl = (job?: string) => (job ? `${JOBS_CV_URL}&job=${encodeURIComponent(job)}` : JOBS_CV_URL);
+/** Opens the candidate portal registration page. */
+export const JOBS_REGISTER_URL = JOBS_URL;
+/** Opens the standalone CV generator flow on the jobs portal. */
+export const CV_GENERATOR_URL = `${JOBS_URL.replace(/\/$/, "")}/register/work`;
+
+/** The employer portal for browsing anonymized workers, requesting workers, and tracking requests. */
+export const EMPLOYER_URL = (process.env.NEXT_PUBLIC_EMPLOYER_URL || "https://employer.ipsmanpower.com").replace(/\/$/, "");
+export const EMPLOYER_REQUEST_URL = `${EMPLOYER_URL}/request-workers`;
+export const EMPLOYER_TRACK_URL = `${EMPLOYER_URL}/track`;
 
 /**
  * THE SWITCH. false: every job-seeker link opens WhatsApp with a ready message.
@@ -80,7 +85,7 @@ const SEEK_WA = "नमस्ते, म विदेशमा काम खो�
 /** Where a job seeker goes. job = [code, Nepali name, English name] from the picker. */
 export const seekerHref = (job?: readonly [string, string, string]) =>
   JOBS_SITE_LIVE
-    ? jobsCvUrl(job?.[0])
+    ? JOBS_REGISTER_URL
     : waLink(job ? `${SEEK_WA}\nकाम / Job: ${job[1]} / ${job[2]}` : SEEK_WA);
 
 /** Menu link and phone strip: the jobs site's home page, or WhatsApp. */

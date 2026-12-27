@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, CONTACT, LICENCE, waLink } from "@/config/site";
+import { COMPANY, CONTACT, CV_GENERATOR_URL, EMPLOYER_TRACK_URL, EMPLOYER_URL, LICENCE, waLink } from "@/config/site";
 import { WhatsAppIcon } from "./Icons";
 
 export default function SiteFooter() {
@@ -20,7 +20,9 @@ export default function SiteFooter() {
           <div>
             <h4>Site</h4>
             <ul>
-              <li><Link href="/#request">Request workers</Link></li>
+              <li><a href={EMPLOYER_URL} target="_blank" rel="noopener noreferrer">Request workers</a></li>
+              <li><a href={EMPLOYER_TRACK_URL} target="_blank" rel="noopener noreferrer">Track request</a></li>
+              <li><a href={CV_GENERATOR_URL} target="_blank" rel="noopener noreferrer">Generate CV</a></li>
               <li><Link href="/employers/">For employers</Link></li>
               <li><Link href="/demand/">Demands</Link></li>
               <li><Link href="/about/">About</Link></li>

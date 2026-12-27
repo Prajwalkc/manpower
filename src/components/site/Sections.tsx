@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { COMPANY, CONTACT, DOWNLOADS, JOBS_SITE_LIVE, LICENCE, seekerHref, waLink } from "@/config/site";
+import { REGIONS, regionHref } from "@/config/regions";
+import { COMPANY, CONTACT, DOWNLOADS, EMPLOYER_URL, JOBS_SITE_LIVE, LICENCE, seekerHref, seekerHomeHref, waLink } from "@/config/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import RouteMap from "./RouteMap";
 import CountUp from "./CountUp";
@@ -16,6 +17,7 @@ export const MARKETS: { name: string; native?: string; lang?: string; note?: str
   { name: "Oman", native: "عُمان", lang: "ar", slug: "oman" },
   { name: "Bahrain", native: "البحرين", lang: "ar", slug: "bahrain" },
   { name: "Japan", native: "日本", lang: "ja", note: "Specified Skilled Worker", slug: "japan" },
+  { name: "Europe", note: "Employer enquiries", slug: "europe" },
   { name: "Malaysia", note: "Intake paused" },
 ];
 
@@ -53,13 +55,13 @@ export function HomeHero() {
       <div className="art"><RouteMap /></div>
       <div className="wrap">
         <p className="kicker"><span>Licensed recruitment<span className="dsk"> · Government of Nepal</span></span></p>
-        <h1 id="hero-title">Nepal’s workforce, recruited with <i>integrity</i> for the Gulf.</h1>
+        <h1 id="hero-title">Nepal’s workforce, recruited with <i>integrity</i> worldwide.</h1>
         <p className="lede">
           IPS Manpower supplies trade-tested construction, facilities, hospitality and logistics workers to
-          employers across the GCC.
+          employers across our regional markets.
         </p>
         <div className="ctas">
-          <Link className="btn btn-light" href="#request">Request workers <ArrowIcon /></Link>
+          <a className="btn btn-light" href={EMPLOYER_URL} target="_blank" rel="noopener noreferrer">Request workers <ArrowIcon /></a>
           <a className="btn btn-gold" target="_blank"
   rel="noopener noreferrer" href={seekerHref()}><span lang="ne">काम खोज्दै हुनुहुन्छ?</span><i aria-hidden="true" className="sep" />Find work</a>
         </div>
@@ -75,19 +77,7 @@ export function HomeHero() {
   );
 }
 
-/** The most requested jobs on the jobs site; each opens the CV maker with question 1 answered. */
-const SEEK_JOBS: [code: string, ne: string, en: string][] = [
-  ["packer", "प्याकर", "Packer"],
-  ["cashier", "क्यासियर", "Cashier"],
-  ["cleaner", "सफाइ", "Cleaner"],
-  ["housekeeper", "हाउसकिपिङ", "Housekeeper"],
-  ["factory_worker", "कारखाना", "Factory worker"],
-  ["chef_cook", "कुक", "Chef / cook"],
-  ["security_guard", "सुरक्षा गार्ड", "Security guard"],
-  ["driver_light", "ड्राइभर", "Driver"],
-];
-
-/** Home page band for job seekers. The CV maker itself lives on the jobs site. */
+/** Registration link for job seekers. */
 export function SeekersBand() {
   return (
     <section className="seek" id="find-work" aria-labelledby="seek-title">
@@ -97,28 +87,20 @@ export function SeekersBand() {
             <p className="kicker">For job seekers</p>
             <h2 id="seek-title" lang="ne">विदेशमा काम खोज्दै हुनुहुन्छ?</h2>
             {JOBS_SITE_LIVE ? (
-              <p className="seek-s">Make your free CV in a few minutes. <span lang="ne">केही मिनेटमै आफ्नो निःशुल्क CV बनाउनुहोस्।</span></p>
+              <p className="seek-s">Register with IPS Manpower for overseas work. <span lang="ne">वैदेशिक रोजगारीका लागि IPS Manpower मा दर्ता गर्नुहोस्।</span></p>
             ) : (
               <p className="seek-s">Send us a message on WhatsApp and our office will help you. <span lang="ne">हामीलाई WhatsApp मा सन्देश पठाउनुहोस्, हाम्रो कार्यालयले सहयोग गर्नेछ।</span></p>
             )}
           </div>
           {JOBS_SITE_LIVE ? (
-            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHref()}>
-              <span lang="ne">निःशुल्क CV बनाउनुहोस्</span><i aria-hidden="true" className="sep" />Make my free CV <ArrowIcon />
+            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHomeHref}>
+              <span lang="ne">दर्ता गर्नुहोस्</span><i aria-hidden="true" className="sep" />Register <ArrowIcon />
             </a>
           ) : (
-            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHref()}>
+            <a target="_blank" rel="noopener noreferrer" className="btn btn-navy seek-btn" href={seekerHomeHref}>
               <span className="seek-ne"><WhatsAppIcon /><span lang="ne">WhatsApp मा सन्देश पठाउनुहोस्</span></span><i aria-hidden="true" className="sep" />Message us
             </a>
           )}
-        </div>
-        <div className="seek-jobs">
-          <p><span lang="ne">तपाईंको काम छान्नुहोस्</span> · Pick your work</p>
-          <ul>
-            {SEEK_JOBS.map(([code, ne, en]) => (
-              <li key={code}><a target="_blank" rel="noopener noreferrer" href={seekerHref([code, ne, en])}><span lang="ne">{ne}</span><small>{en}</small></a></li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
@@ -199,7 +181,7 @@ export function Commitment() {
   );
 }
 
-export function Scope() {
+export function Scope({ regional = false }: { regional?: boolean }) {
   return (
     <section className="sec scope-sec" id="scope" aria-labelledby="scope-title">
       <div className="wrap">
@@ -208,12 +190,17 @@ export function Scope() {
             <p className="kicker">Scope</p>
             <h2 id="scope-title">Where we place, and whom.</h2>
           </div>
-          <p className="s-lede">Six GCC markets and Japan, across four sectors of trade-tested workers.</p>
+          <p className="s-lede">{regional ? "Explore recruitment enquiries by region across four sectors." : "Explore destination markets across four sectors."}</p>
         </div>
 
-        <p className="h-lab" data-rv>Markets · GCC and Japan</p>
+        <p className="h-lab" data-rv>{regional ? "Regions" : "Markets"}</p>
         <ul className="mk-row" data-rv>
-          {MARKETS.map((m) => (
+          {regional ? REGIONS.map((region) => (
+            <li key={region.slug}>
+              <Link href={regionHref(region)}><b>{region.name}</b></Link>
+              <em>{region.full}</em>
+            </li>
+          )) : MARKETS.map((m) => (
             <li key={m.name} className={m.note?.includes("paused") ? "paused" : undefined}>
               {m.slug ? <Link href={`/hire-nepali-workers/${m.slug}/`}><b>{m.name}</b></Link> : <b>{m.name}</b>}
               {m.native && <span className="mk-nat" lang={m.lang} dir={m.lang === "ar" ? "rtl" : undefined}>{m.native}</span>}

@@ -1,4 +1,4 @@
-import { Commitment, ContactBlock, HomeHero, Process, RequestSection, Scope, SeekersBand, Trust } from "@/components/site/Sections";
+import { Commitment, ContactBlock, HomeHero, Process, RequestSection, Scope, Trust } from "@/components/site/Sections";
 
 export default function Page() {
   return (
@@ -6,10 +6,9 @@ export default function Page() {
       <HomeHero />
       <RequestSection />
       <Commitment />
-      <Scope />
+      <Scope regional />
       <Process />
       <Trust />
-      <SeekersBand />
       <ContactBlock />
     </>
   );

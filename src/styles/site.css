@@ -1175,3 +1175,14 @@ ol.pillars p { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(
 @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transform: none; } }
 .wa-bar { border-radius: 10px; overflow: hidden; }
 .wa-bar a:first-child { border-radius: 0; }
+
+
+.rb-role-entry { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; align-items: end; gap: 10px; }
+.rb-role-entry .fld { margin: 0; min-width: 0; }
+.rb-role-entry .btn { white-space: nowrap; min-height: 48px; }
+.rb-role-entry .btn:disabled { opacity: .55; cursor: not-allowed; }
+.rb-added-label { margin-top: 18px; font-size: .875rem; font-weight: 650; }
+@media (max-width: 540px) {
+  .rb-role-entry { grid-template-columns: minmax(0, 1fr) 80px; }
+  .rb-role-entry .btn { grid-column: 1 / -1; }
+}

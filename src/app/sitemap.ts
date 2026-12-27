@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { COUNTRIES } from "@/config/countries";
+import { REGIONS } from "@/config/regions";
 
 export const dynamic = "force-static";
 
@@ -17,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1),
     page("/employers/", 0.9),
     page("/hire-nepali-workers/", 0.9),
+    page("/hire-nepali-workers/europe/", 0.8),
+    ...REGIONS.filter((r) => r.slug !== "europe").map((r) => page(`/hire-nepali-workers/regions/${r.slug}/`, 0.8)),
     ...COUNTRIES.map((c) => page(`/hire-nepali-workers/${c.slug}/`, 0.8)),
     page("/demand/", 0.8, "weekly"),
     page("/about/", 0.7),

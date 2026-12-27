@@ -36,6 +36,7 @@ jobs:
         env:
           NEXT_PUBLIC_JOBS_URL: https://jobs.ipsmanpower.com
           NEXT_PUBLIC_JOBS_SITE_LIVE: "true"
+          NEXT_PUBLIC_EMPLOYER_URL: https://employer.ipsmanpower.com
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
