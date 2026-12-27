@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { REGIONS, regionHref } from "@/config/regions";
 import { COMPANY, CONTACT, DOWNLOADS, JOBS_SITE_LIVE, LICENCE, seekerHref, seekerHomeHref, waLink } from "@/config/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import RouteMap from "./RouteMap";
@@ -57,7 +58,7 @@ export function HomeHero() {
         <h1 id="hero-title">Nepal’s workforce, recruited with <i>integrity</i> worldwide.</h1>
         <p className="lede">
           IPS Manpower supplies trade-tested construction, facilities, hospitality and logistics workers to
-          employers in the Gulf and Japan, and support enquiries from Europe.
+          employers across our regional markets.
         </p>
         <div className="ctas">
           <Link className="btn btn-light" href="#request">Request workers <ArrowIcon /></Link>
@@ -180,7 +181,7 @@ export function Commitment() {
   );
 }
 
-export function Scope() {
+export function Scope({ regional = false }: { regional?: boolean }) {
   return (
     <section className="sec scope-sec" id="scope" aria-labelledby="scope-title">
       <div className="wrap">
@@ -189,12 +190,17 @@ export function Scope() {
             <p className="kicker">Scope</p>
             <h2 id="scope-title">Where we place, and whom.</h2>
           </div>
-          <p className="s-lede">Explore the Gulf, Japan and European recruitment enquiries across four sectors.</p>
+          <p className="s-lede">{regional ? "Explore recruitment enquiries by region across four sectors." : "Explore destination markets across four sectors."}</p>
         </div>
 
-        <p className="h-lab" data-rv>Markets · Gulf, Japan and Europe</p>
+        <p className="h-lab" data-rv>{regional ? "Regions" : "Markets"}</p>
         <ul className="mk-row" data-rv>
-          {MARKETS.map((m) => (
+          {regional ? REGIONS.map((region) => (
+            <li key={region.slug}>
+              <Link href={regionHref(region)}><b>{region.name}</b></Link>
+              <em>{region.full}</em>
+            </li>
+          )) : MARKETS.map((m) => (
             <li key={m.name} className={m.note?.includes("paused") ? "paused" : undefined}>
               {m.slug ? <Link href={`/hire-nepali-workers/${m.slug}/`}><b>{m.name}</b></Link> : <b>{m.name}</b>}
               {m.native && <span className="mk-nat" lang={m.lang} dir={m.lang === "ar" ? "rtl" : undefined}>{m.native}</span>}

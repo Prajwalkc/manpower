@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CONTACT, waLink } from "@/config/site";
+import { REGIONS } from "@/config/regions";
 import { WhatsAppIcon } from "./Icons";
 
 /**
@@ -16,12 +17,6 @@ export const SECTORS: Record<string, string[]> = {
   "Hospitality & food": ["Cooks", "Kitchen helpers", "Stewards", "Waiters", "Hotel housekeeping"],
   "Factory, logistics & transport": ["Production operators", "Packers", "QC checkers", "Forklift operators", "Warehouse staff", "Light drivers", "Heavy drivers"],
 };
-
-const COUNTRIES: { name: string; note?: string }[] = [
-  { name: "UAE" }, { name: "Saudi Arabia" }, { name: "Qatar" }, { name: "Kuwait" },
-  { name: "Oman" }, { name: "Bahrain" }, { name: "Japan (SSW)" }, { name: "Europe" },
-  { name: "Malaysia", note: "intake paused" },
-];
 
 const sectorOf = (t: string) => Object.keys(SECTORS).find((k) => SECTORS[k].includes(t)) ?? "";
 
@@ -40,7 +35,7 @@ export default function RequestBuilder() {
   useEffect(() => setMonths(nextMonths()), []);
   const [qty, setQty] = useState<Record<string, number>>({});
   const [country, setCountry] = useState("");
-  const [europeCountry, setEuropeCountry] = useState("");
+  const [destinationCountry, setDestinationCountry] = useState("");
   const [start, setStart] = useState("");
   const [company, setCompany] = useState("");
 
@@ -56,8 +51,8 @@ export default function RequestBuilder() {
 
   const sel = Object.entries(qty);
   const total = sel.reduce((a, [, n]) => a + n, 0);
-  const destination = country === "Europe" ? europeCountry.trim() : country;
-  const ready = sel.length > 0 && destination !== "";
+  const destination = destinationCountry.trim();
+  const ready = sel.length > 0 && country !== "" && destination !== "";
 
   const msg = [
     "Hello IPS Manpower,",
@@ -65,6 +60,7 @@ export default function RequestBuilder() {
     "We would like to request workers:",
     ...sel.map(([t, n]) => `- ${t}: ${n}`),
     `Total: ${total}`,
+    `Region: ${country || "-"}`,
     `Country: ${destination || "-"}`,
     `Start: ${start || "-"}`,
     `Company: ${company.trim() || "-"}`,
@@ -117,20 +113,19 @@ export default function RequestBuilder() {
         </fieldset>
 
         <fieldset className="fld">
-          <legend className="fl"><span className="sn">3</span><span className="st">Destination country<small>Tap one</small></span></legend>
+          <legend className="fl"><span className="sn">3</span><span className="st">Destination region<small>Tap one</small></span></legend>
           <div className="chips">
-            {COUNTRIES.map((c) => (
-              <button key={c.name} type="button" className="chip chip-radio" disabled={!!c.note} aria-pressed={country === c.name} onClick={() => setCountry(c.name)}>
+            {REGIONS.map((c) => (
+              <button key={c.slug} type="button" className="chip chip-radio" aria-pressed={country === c.name} onClick={() => setCountry(c.name)}>
                 <span className="ic" aria-hidden="true" />
                 {c.name}
-                {c.note && <small>{c.note}</small>}
               </button>
             ))}
           </div>
-          {country === "Europe" && (
+          {country && (
             <div className="fld">
-              <label htmlFor="rb-europe">European destination country</label>
-              <input className="inp" id="rb-europe" value={europeCountry} onChange={(e) => setEuropeCountry(e.target.value)} placeholder="Enter country" />
+              <label htmlFor="rb-destination">Destination country or territory</label>
+              <input className="inp" id="rb-destination" value={destinationCountry} onChange={(e) => setDestinationCountry(e.target.value)} placeholder="Enter destination" />
             </div>
           )}
         </fieldset>
@@ -159,7 +154,8 @@ export default function RequestBuilder() {
               : "Choose trades to begin"}
           </h3>
           <dl>
-            <div><dt>Country</dt><dd>{destination || "–"}</dd></div>
+            <div><dt>Region</dt><dd>{country || "–"}</dd></div>
+            <div><dt>Destination</dt><dd>{destination || "–"}</dd></div>
             <div><dt>Start</dt><dd>{start || "Flexible"}</dd></div>
             <div><dt>Company</dt><dd>{company.trim() || "Not added"}</dd></div>
           </dl>
@@ -170,7 +166,7 @@ export default function RequestBuilder() {
           <p className="hint">
             {ready
               ? "Opens WhatsApp or your email app with the request written for you. Nothing is sent until you press send there."
-              : "Choose at least one trade and a country to send."}{" "}
+              : "Choose a trade and enter the destination to send."}{" "}
             Then email us your demand letter and documents.
           </p>
         </div>

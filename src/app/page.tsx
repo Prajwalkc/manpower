@@ -6,7 +6,7 @@ export default function Page() {
       <HomeHero />
       <RequestSection />
       <Commitment />
-      <Scope />
+      <Scope regional />
       <Process />
       <Trust />
       <SeekersBand />
